@@ -1,0 +1,19 @@
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: case@1.0.0
+npm error Found: eslint@9.17.0
+npm error node_modules/eslint
+npm error   dev eslint@"9.17.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8" from eslint-plugin-import@2.29.1
+npm error node_modules/eslint-plugin-import
+npm error   dev eslint-plugin-import@"2.29.1" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /home/zoker/.npm/_logs/2026-12-21T09_05_46_554Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /home/zoker/.npm/_logs/2026-12-21T09_05_46_554Z-debug-0.log

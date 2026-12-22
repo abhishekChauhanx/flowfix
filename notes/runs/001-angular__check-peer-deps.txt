@@ -1,0 +1,30 @@
+exit 0
+  ❌  @angular/animations ^16.0.0 is required by @aposin/ng-aquila@16.10.0 (@angular/animations is not installed)
+  ❌  @angular/cdk ^16.0.0 is required by @aposin/ng-aquila@16.10.0 (@angular/cdk is not installed)
+  ❌  @angular/common ^16.0.0 is required by @aposin/ng-aquila@16.10.0 (@angular/common is not installed)
+  ❌  @angular/core ^16.0.0 is required by @aposin/ng-aquila@16.10.0 (@angular/core is not installed)
+  ❌  dayjs ^1.11.5 is required by @aposin/ng-aquila@16.10.0 (dayjs is not installed)
+  ❌  decimal.js ^10.3.1 is required by @aposin/ng-aquila@16.10.0 (decimal.js is not installed)
+  ❌  i18n-iso-countries ^6.8.0||^7.5.0 is required by @aposin/ng-aquila@16.10.0 (i18n-iso-countries is not installed)
+  ❌  iban ^0.0.14 is required by @aposin/ng-aquila@16.10.0 (iban is not installed)
+  ❌  moment ^2.29.1 is required by @aposin/ng-aquila@16.10.0 (moment is not installed)
+
+Searching for solutions for 9 missing dependencies...
+
+Installing peerDependencies...
+
+$ npm install -- @angular/animations@16.2.12 @angular/cdk@16.2.14 @angular/common@16.2.12 @angular/core@16.2.12 dayjs@1.11.23 decimal.js@10.6.0 i18n-iso-countries@7.14.0 iban@0.0.14 moment@2.31.0
+
+added 14 packages, and audited 17 packages in 7s
+
+2 packages are looking for funding
+  run `npm fund` for details
+
+5 vulnerabilities (3 moderate, 2 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+All peer dependencies are met

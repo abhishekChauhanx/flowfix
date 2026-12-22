@@ -1,0 +1,9 @@
+{
+  "id": "008",
+  "title": "old ts-jest with Jest 30",
+  "type": "upgrade-one",
+  "before": "2026-12-21",
+  "knownFix": "ts-jest@^29.4.0",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

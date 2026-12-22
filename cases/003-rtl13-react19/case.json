@@ -1,0 +1,9 @@
+{
+  "id": "003",
+  "title": "Testing Library 13 with React 19",
+  "type": "upgrade-multi",
+  "before": "2026-12-21",
+  "knownFix": "@testing-library/react@16 @testing-library/dom@10",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

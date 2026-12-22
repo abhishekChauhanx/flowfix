@@ -1,0 +1,9 @@
+{
+  "id": "016",
+  "title": "typescript-eslint parser 5 with ESLint 9",
+  "type": "upgrade-one",
+  "before": "2026-12-21",
+  "knownFix": "@typescript-eslint/parser@^8.18.0",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

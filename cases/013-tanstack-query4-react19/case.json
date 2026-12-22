@@ -1,0 +1,9 @@
+{
+  "id": "013",
+  "title": "React Query 4 with React 19",
+  "type": "upgrade-one",
+  "before": "2026-12-21",
+  "knownFix": "@tanstack/react-query@^5.62.0",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

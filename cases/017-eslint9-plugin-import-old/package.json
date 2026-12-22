@@ -1,0 +1,9 @@
+{
+  "name": "case",
+  "version": "1.0.0",
+  "dependencies": {},
+  "devDependencies": {
+    "eslint": "9.17.0",
+    "eslint-plugin-import": "2.29.1"
+  }
+}

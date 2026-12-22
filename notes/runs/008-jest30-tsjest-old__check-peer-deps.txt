@@ -1,0 +1,28 @@
+exit 0
+  ❌  @jest/types ^29.0.0 is required by ts-jest@29.1.0) OPTIONAL (30.0.0 is installed)
+  ❌  babel-jest ^29.0.0 is required by ts-jest@29.1.0) OPTIONAL (30.0.0 is installed)
+  ❌  jest ^29.0.0 is required by ts-jest@29.1.0) (30.0.0 is installed)
+
+Searching for solutions for 3 missing dependencies...
+
+Installing peerDependencies...
+
+$ npm install -- @jest/types@29.6.3 babel-jest@29.7.0 jest@29.7.0
+
+added 18 packages, removed 54 packages, changed 61 packages, and audited 274 packages in 5s
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+19 moderate severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+All peer dependencies are met
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me

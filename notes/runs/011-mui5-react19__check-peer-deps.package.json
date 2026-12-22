@@ -1,0 +1,12 @@
+{
+  "name": "case",
+  "version": "1.0.0",
+  "dependencies": {
+    "@mui/material": "5.15.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {}
+}

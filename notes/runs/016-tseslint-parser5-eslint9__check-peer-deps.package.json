@@ -1,0 +1,9 @@
+{
+  "name": "case",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@typescript-eslint/parser": "5.62.0",
+    "eslint": "^8.57.1",
+    "typescript": "5.5.4"
+  }
+}

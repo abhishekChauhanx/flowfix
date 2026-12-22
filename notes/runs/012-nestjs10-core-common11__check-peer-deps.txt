@@ -1,0 +1,22 @@
+exit 0
+  ❌  @nestjs/common ^10.0.0 is required by @nestjs/core@10.4.0) (11.0.0 is installed)
+
+Searching for solutions for 1 missing dependencies...
+
+Installing peerDependencies...
+
+$ npm install -- @nestjs/common@10.4.22
+
+added 11 packages, changed 1 package, and audited 35 packages in 2s
+
+11 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (2 moderate, 2 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+All peer dependencies are met

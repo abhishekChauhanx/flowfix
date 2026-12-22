@@ -1,0 +1,31 @@
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: case-001@1.0.0
+npm error Found: @angular/core@16.2.12
+npm error node_modules/@angular/core
+npm error   peer @angular/core@"^16.0.0" from @aposin/ng-aquila@16.10.0
+npm error   node_modules/@aposin/ng-aquila
+npm error     @aposin/ng-aquila@"16.10.0" from the root project
+npm error   peer @angular/core@"16.2.12" from @angular/animations@16.2.12
+npm error   node_modules/@angular/animations
+npm error     peer @angular/animations@"^16.0.0" from @aposin/ng-aquila@16.10.0
+npm error     node_modules/@aposin/ng-aquila
+npm error       @aposin/ng-aquila@"16.10.0" from the root project
+npm error   1 more (@angular/cdk)
+npm error
+npm error Could not resolve dependency:
+npm error peer @angular/core@"17.3.12" from @angular/common@17.3.12
+npm error node_modules/@angular/common
+npm error   peer @angular/common@"^16.0.0 || ^17.0.0" from @angular/cdk@16.2.14
+npm error   node_modules/@angular/cdk
+npm error     peer @angular/cdk@"^16.0.0" from @aposin/ng-aquila@16.10.0
+npm error     node_modules/@aposin/ng-aquila
+npm error       @aposin/ng-aquila@"16.10.0" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /home/zoker/.npm/_logs/2026-12-21T09_05_24_371Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /home/zoker/.npm/_logs/2026-12-21T09_05_24_371Z-debug-0.log

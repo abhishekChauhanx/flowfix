@@ -1,0 +1,9 @@
+{
+  "id": "009",
+  "title": "ts-jest with TypeScript 6",
+  "type": "unknown",
+  "before": "2026-12-21",
+  "knownFix": "ts-jest@^29.4.0",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

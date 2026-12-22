@@ -1,0 +1,9 @@
+{
+  "id": "014",
+  "title": "react-redux 7 with React 19",
+  "type": "upgrade-multi",
+  "before": "2026-12-21",
+  "knownFix": "react-redux@^9.1.2 redux@^5.0.1",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

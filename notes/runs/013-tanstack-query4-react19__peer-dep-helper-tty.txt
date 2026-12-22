@@ -1,0 +1,24 @@
+exit 0
+╭────────────────────────────────────────────────────╮
+│                                                    │
+│         ┌───────────────────────────────┐          │
+│         │                               │          │
+│         │   🔍 Peer Dependency Helper   │          │
+│         │                               │          │
+│         └───────────────────────────────┘          │
+│   [90mAudit and fix peer dependency issues with ease[39m   │
+│                                                    │
+╰────────────────────────────────────────────────────╯
+- [34m🔍 Scanning for peer dependency issues...[39m
+[?25l[2K[1G[?25h[?25l[2K[1G[?25h[?25l[2K[1G[?25h[?25l[2K[1G[?25h✔ [32m✅ Scan complete![39m
+[32m┌─────────────────────────────────────────────────┐[39m
+[32m│                                                 │[39m
+[32m│   ✅ No fixable peer dependency issues found.   │[39m
+[32m│                                                 │[39m
+[32m└─────────────────────────────────────────────────┘[39m
+[32m[90m🎉 All peer dependencies are properly configured![39m[32m[39m
+[36m┌──────────────┐[39m
+[36m│              │[39m
+[36m│   [97m💡 Tip: [39m[36m   │[39m
+[36m│              │[39m
+[36m└──────────────┘[90mRun [39m[36m[36m[1mpeer-dep-helper audit[22m[39m[36m[90m to see a detailed report of all peer dependencies.[39m[36m[39m

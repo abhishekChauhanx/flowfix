@@ -1,0 +1,5 @@
+exit 0
+🚀 Enhanced Peer Dependencies Tool
+🔍 Detected package manager: npm
+🔧 Auto-fixing common issues...
+✅ Auto-fixed package.json

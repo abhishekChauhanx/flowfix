@@ -1,0 +1,11 @@
+{
+  "epd": { "install": false, "cmd": "npx --yes epd install" },
+  "epd-resolve": { "install": false, "cmd": "npx --yes epd resolve --smart" },
+  "epd-resolve-installed": { "install": true, "cmd": "npx --yes epd resolve --smart" },
+  "epd-fix": { "install": false, "cmd": "npx --yes epd fix" },
+  "epd-fix-installed": { "install": true, "cmd": "npx --yes epd fix" },
+  "peer-dep-helper": { "install": true, "cmd": "npx --yes peer-dep-helper fix --write" },
+  "peer-dep-helper-minimal": { "install": true, "cmd": "npx --yes peer-dep-helper fix --write --minimal --no-emoji" },
+  "peer-dep-helper-tty": { "install": true, "cmd": "script -qec \"npx --yes peer-dep-helper fix --write\" /dev/null" },
+  "check-peer-deps": { "install": true, "cmd": "npx --yes check-peer-dependencies --npm --install" }
+}

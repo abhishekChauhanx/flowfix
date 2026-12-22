@@ -1,0 +1,9 @@
+{
+  "name": "case",
+  "version": "1.0.0",
+  "devDependencies": {
+    "jest": "29.7.0",
+    "ts-jest": "29.2.5",
+    "typescript": "^5.9.3"
+  }
+}

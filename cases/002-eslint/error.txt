@@ -1,0 +1,35 @@
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: case-002@1.0.0
+npm error Found: @eslint/js@9.39.2
+npm error node_modules/@eslint/js
+npm error   dev @eslint/js@"10.0.1" from the root project
+npm error   @eslint/js@"9.39.2" from eslint@9.39.2
+npm error   node_modules/eslint
+npm error     dev eslint@"10.2.0" from the root project
+npm error     peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.9.1
+npm error     node_modules/@eslint-community/eslint-utils
+npm error       @eslint-community/eslint-utils@"^4.7.0" from @typescript-eslint/utils@8.50.0
+npm error       node_modules/@typescript-eslint/utils
+npm error         @typescript-eslint/utils@"8.50.0" from @typescript-eslint/eslint-plugin@8.50.0
+npm error         node_modules/@typescript-eslint/eslint-plugin
+npm error         2 more (@typescript-eslint/type-utils, typescript-eslint)
+npm error       1 more (eslint)
+npm error     5 more (@typescript-eslint/eslint-plugin, ...)
+npm error
+npm error Could not resolve dependency:
+npm error dev @eslint/js@"10.0.1" from the root project
+npm error
+npm error Conflicting peer dependency: eslint@10.2.0
+npm error node_modules/eslint
+npm error   peerOptional eslint@"^10.0.0" from @eslint/js@10.0.1
+npm error   node_modules/@eslint/js
+npm error     dev @eslint/js@"10.0.1" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /home/zoker/.npm/_logs/2026-12-21T09_05_26_389Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /home/zoker/.npm/_logs/2026-12-21T09_05_26_389Z-debug-0.log

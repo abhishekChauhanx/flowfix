@@ -1,0 +1,19 @@
+exit 0
+🚀 Enhanced Peer Dependencies Tool
+🔍 Detected package manager: npm
+🔍 Enhanced peer dependency resolution activated for npm
+📦 Analyzing workspace and collecting dependencies...
+🔍 Found 1 peer dependency conflicts:
+   react: ^18.0 || ^19 (required by react-redux)
+✅ Resolved react to 19.1.10 (semver-compatible, 100% confidence)
+⚙️ Resolving peer dependency conflicts...
+  📝 Updated react: 19.0.0 → ^19.1.10
+📋 Applied 1 dependency updates
+📥 Installing packages with enhanced peer dependency resolution...
+🚀 Executing: npm install --legacy-peer-deps
+
+added 18 packages, and audited 19 packages in 2s
+
+found 0 vulnerabilities
+✅ Installation completed with enhanced peer dependency resolution
+📋 Restored original package.json

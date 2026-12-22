@@ -1,0 +1,9 @@
+{
+  "id": "006",
+  "title": "old eslint-plugin-react with ESLint 9",
+  "type": "upgrade-one",
+  "before": "2026-12-21",
+  "knownFix": "eslint-plugin-react@^7.37.0",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

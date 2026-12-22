@@ -1,0 +1,22 @@
+exit 0
+  ❌  vite ^4.1.0-beta.0 is required by @vitejs/plugin-react@3.1.0) (6.0.3 is installed)
+
+Searching for solutions for 1 missing dependencies...
+
+Installing peerDependencies...
+
+$ npm install -- vite@4.5.14
+
+removed 2 packages, changed 4 packages, and audited 53 packages in 2s
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (1 low, 1 moderate, 1 critical)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+All peer dependencies are met

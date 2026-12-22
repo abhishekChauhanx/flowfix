@@ -1,0 +1,3 @@
+{ "id": "002", "title": "ESLint 9 to 10 upgrade with lockfile", "type": "lockfile-upgrade",
+  "before": "2026-05-07", "knownFix": "delete package-lock.json", "fixVerified": true,
+  "source": "github.com/npm/cli/issues/9324" }

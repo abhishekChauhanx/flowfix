@@ -1,0 +1,16 @@
+{
+  "name": "case-001",
+  "version": "1.0.0",
+  "dependencies": {
+    "@angular/animations": "^16.2.12",
+    "@angular/cdk": "^16.2.14",
+    "@angular/common": "^16.2.12",
+    "@angular/core": "^16.2.12",
+    "@aposin/ng-aquila": "16.10.0",
+    "dayjs": "^1.11.23",
+    "decimal.js": "^10.6.0",
+    "i18n-iso-countries": "^7.14.0",
+    "iban": "^0.0.14",
+    "moment": "^2.31.0"
+  }
+}

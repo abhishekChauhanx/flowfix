@@ -1,0 +1,19 @@
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: case@1.0.0
+npm error Found: typescript@6.0.3
+npm error node_modules/typescript
+npm error   dev typescript@"6.0.3" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer typescript@">=4.3 <6" from ts-jest@29.2.5
+npm error node_modules/ts-jest
+npm error   dev ts-jest@"29.2.5" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /home/zoker/.npm/_logs/2026-12-21T09_05_35_781Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /home/zoker/.npm/_logs/2026-12-21T09_05_35_781Z-debug-0.log

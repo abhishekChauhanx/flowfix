@@ -1,0 +1,12 @@
+exit 1
+Error: WARN: Unable to resolve package eslint from .
+    at walkDependency (/tmp/.npm/_npx/25bb3e225fb6eeb9/node_modules/check-peer-dependencies/dist/packageUtils.js:89:23)
+    at /tmp/.npm/_npx/25bb3e225fb6eeb9/node_modules/check-peer-dependencies/dist/packageUtils.js:95:62
+    at Array.forEach (<anonymous>)
+    at walkPackageDependencyTree (/tmp/.npm/_npx/25bb3e225fb6eeb9/node_modules/check-peer-dependencies/dist/packageUtils.js:95:45)
+    at gatherPeerDependencies (/tmp/.npm/_npx/25bb3e225fb6eeb9/node_modules/check-peer-dependencies/dist/packageUtils.js:52:5)
+    at getAllNestedPeerDependencies (/tmp/.npm/_npx/25bb3e225fb6eeb9/node_modules/check-peer-dependencies/dist/checkPeerDependencies.js:44:76)
+    at checkPeerDependencies (/tmp/.npm/_npx/25bb3e225fb6eeb9/node_modules/check-peer-dependencies/dist/checkPeerDependencies.js:156:39)
+    at Object.<anonymous> (/tmp/.npm/_npx/25bb3e225fb6eeb9/node_modules/check-peer-dependencies/dist/cli.js:104:55)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)

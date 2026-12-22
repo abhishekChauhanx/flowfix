@@ -1,0 +1,6 @@
+exit 0
+🚀 Enhanced Peer Dependencies Tool
+🔍 Detected package manager: npm
+🎯 Smart conflict resolution (smart strategy)...
+
+✅ Resolved 0 conflicts:

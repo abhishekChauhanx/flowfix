@@ -1,0 +1,48 @@
+exit 1
+  ❌  ajv ^8.0.0 is required by ajv-formats@3.0.1) OPTIONAL (6.15.0 is installed)
+  ❌  ajv ^8.8.2 is required by ajv-keywords@5.1.0) (6.15.0 is installed)
+  ✅  ajv ^6.9.1 is required by ajv-keywords@3.5.2 (6.15.0 is installed)
+  ✅  ajv ^6.9.1 is required by ajv-keywords@3.5.2 (6.15.0 is installed)
+  ✅  ajv ^6.9.1 is required by ajv-keywords@3.5.2 (6.15.0 is installed)
+  ❌  ajv >=8 is required by @apideck/better-ajv-errors@0.3.7) (6.15.0 is installed)
+  ❌  picomatch ^3 || ^4 is required by fdir@6.5.0) OPTIONAL (2.3.2 is installed)
+  ❌  typescript ^3.2.1 || ^4 is required by react-scripts@5.0.1) OPTIONAL (5.4.5 is installed)
+  ✅  typescript >=2.8.0 || >= 3.2.0-dev || >= 3.3.0-dev || >= 3.4.0-dev || >= 3.5.0-dev || >= 3.6.0-dev || >= 3.6.0-beta || >= 3.7.0-dev || >= 3.7.0-beta is required by tsutils@3.21.0 (5.4.5 is installed)
+  ✅  typescript >= 2.7 is required by fork-ts-checker-webpack-plugin@6.5.3 (5.4.5 is installed)
+  ❌  yaml ^2.4.2 is required by postcss-load-config@6.0.1) OPTIONAL (1.10.3 is installed)
+
+Searching for solutions for 6 missing dependencies...
+
+Installing peerDependencies...
+
+$ npm install -- picomatch@4.0.7 typescript@4.9.5 yaml@2.9.1
+
+added 19 packages, removed 7 packages, changed 5 packages, and audited 1302 packages in 54s
+
+275 packages are looking for funding
+  run `npm fund` for details
+
+66 vulnerabilities (4 low, 45 moderate, 16 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+Found 3 new unmet peerDependencies...
+  ✅  ajv ^8.0.0 is required by ajv-formats@3.0.1 (8.20.0 is installed)
+  ✅  ajv ^8.8.2 is required by ajv-keywords@5.1.0 (8.20.0 is installed)
+  ❌  ajv ^6.9.1 is required by ajv-keywords@3.5.2) (8.20.0 is installed)
+  ❌  ajv ^6.9.1 is required by ajv-keywords@3.5.2) (8.20.0 is installed)
+  ❌  ajv ^6.9.1 is required by ajv-keywords@3.5.2) (8.20.0 is installed)
+  ✅  ajv >=8 is required by @apideck/better-ajv-errors@0.3.7 (8.20.0 is installed)
+
+Searching for solutions for 3 missing dependencies...
+
+  ❌  Unable to find a version of ajv that satisfies the following peerDependencies: ^8.0.0 and ^8.8.2 and ^6.9.1 and >=8
+
+  ❌  Unable to find a version of ajv that satisfies the following peerDependencies: ^8.0.0 and ^8.8.2 and ^6.9.1 and >=8
+

@@ -1,0 +1,15 @@
+exit 0
+🚀 Enhanced Peer Dependencies Tool
+🔍 Detected package manager: npm
+🔍 Enhanced peer dependency resolution activated for npm
+📦 Analyzing workspace and collecting dependencies...
+⚙️ Resolving peer dependency conflicts...
+📋 No peer dependency conflicts to resolve
+📥 Installing packages with enhanced peer dependency resolution...
+🚀 Executing: npm install --legacy-peer-deps
+
+added 2 packages, and audited 3 packages in 2s
+
+found 0 vulnerabilities
+✅ Installation completed with enhanced peer dependency resolution
+📋 Restored original package.json

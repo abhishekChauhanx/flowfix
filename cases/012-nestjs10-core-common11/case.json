@@ -1,0 +1,9 @@
+{
+  "id": "012",
+  "title": "Nest core 10 with common 11",
+  "type": "upgrade-one",
+  "before": "2026-12-21",
+  "knownFix": "@nestjs/core@^11.0.0",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}

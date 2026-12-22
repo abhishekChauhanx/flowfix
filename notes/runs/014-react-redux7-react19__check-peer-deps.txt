@@ -1,0 +1,8 @@
+exit 1
+  ✅  react ^19.0.0 is required by react-dom@19.0.0 (19.0.0 is installed)
+  ❌  react ^16.8.3 || ^17 || ^18 is required by react-redux@7.2.9) (19.0.0 is installed)
+
+Searching for solutions for 1 missing dependencies...
+
+  ❌  Unable to find a version of react that satisfies the following peerDependencies: ^19.0.0 and ^16.8.3 || ^17 || ^18
+

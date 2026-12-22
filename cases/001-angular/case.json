@@ -1,0 +1,3 @@
+{ "id": "001", "title": "Angular cdk/common/core peer range", "type": "newest-in-range",
+  "knownFix": "@angular/common@16.2.12", "fixVerified": true,
+  "source": "github.com/npm/cli/issues/7022" }

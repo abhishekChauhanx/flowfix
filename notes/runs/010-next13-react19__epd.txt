@@ -1,0 +1,31 @@
+exit 0
+🚀 Enhanced Peer Dependencies Tool
+🔍 Detected package manager: npm
+🔍 Enhanced peer dependency resolution activated for npm
+📦 Analyzing workspace and collecting dependencies...
+🔍 Found 2 peer dependency conflicts:
+   react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0 (required by next)
+   react-dom: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0 (required by next)
+✅ Resolved react to 19.1.10 (semver-compatible, 100% confidence)
+✅ Resolved react-dom to 19.1.10 (semver-compatible, 100% confidence)
+⚙️ Resolving peer dependency conflicts...
+  📝 Updated react: 19.0.0 → ^19.1.10
+  📝 Updated react-dom: 19.0.0 → ^19.1.10
+📋 Applied 2 dependency updates
+📥 Installing packages with enhanced peer dependency resolution...
+🚀 Executing: npm install --legacy-peer-deps
+
+added 20 packages, and audited 21 packages in 12s
+
+3 packages are looking for funding
+  run `npm fund` for details
+
+2 vulnerabilities (1 high, 1 critical)
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+✅ Installation completed with enhanced peer dependency resolution
+📋 Restored original package.json
+npm warn deprecated next@13.5.6: This version has a security vulnerability. Please upgrade to a patched version. See https://nextjs.org/blog/security-update-2025-12-11 for more details.

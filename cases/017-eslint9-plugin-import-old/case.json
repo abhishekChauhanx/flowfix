@@ -1,0 +1,9 @@
+{
+  "id": "017",
+  "title": "old eslint-plugin-import with ESLint 9",
+  "type": "upgrade-one",
+  "before": "2026-12-21",
+  "knownFix": "eslint-plugin-import@^2.31.0",
+  "fixVerified": true,
+  "source": "assistant-suggested combination, verified on this machine"
+}
