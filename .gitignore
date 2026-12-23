@@ -2,3 +2,4 @@ node_modules/
 scripts/node_modules/
 rejected/
 tmp-candidates/
+dist/

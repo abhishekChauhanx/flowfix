@@ -1,0 +1,32 @@
+{
+  "name": "peerfix",
+  "version": "0.0.1",
+  "description": "Finds a verified fix when npm install fails with ERESOLVE",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsup src/cli.ts src/index.ts --format esm --target node20 --clean",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "peerfix": "dist/cli.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@npmcli/arborist": "^10.0.5",
+    "semver": "^7.8.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/semver": "^7.8.0",
+    "tsup": "^9.0.0",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}
