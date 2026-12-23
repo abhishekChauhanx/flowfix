@@ -31,6 +31,6 @@ describe.skipIf(!process.env.PEERFIX_NET)("solver on the real cases (needs inter
 
   it("solves most of the fixable cases", () => {
     console.log(`Solved ${solvedFixable.length} of ${fixable} fixable cases`);
-    expect(solvedFixable.length).toBeGreaterThanOrEqual(8);
+    expect(solvedFixable.length).toBeGreaterThanOrEqual(15);
   });
 });

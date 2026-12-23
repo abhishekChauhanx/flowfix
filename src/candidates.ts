@@ -23,12 +23,42 @@ export function declaredSpec(
   return undefined;
 }
 
+function lowestVersionOf(spec: string): semver.SemVer | null {
+  try {
+    return semver.minVersion(spec);
+  } catch {
+    return null; // tags like "latest", URLs and other non-version specs
+  }
+}
+
 async function safeVersions(source: VersionSource, name: string): Promise<VersionInfo[]> {
   try {
     return await source(name);
   } catch {
     return [];
   }
+}
+
+// One version per major line: the newest healthy one, or the newest deprecated one
+// when the whole line is deprecated.
+function pickPerMajor(list: VersionInfo[]): VersionInfo[] {
+  const byMajor = new Map<number, VersionInfo>();
+  for (const v of [...list].sort((a, b) => semver.rcompare(a.version, b.version))) {
+    const major = semver.major(v.version);
+    const best = byMajor.get(major);
+    if (!best || (best.deprecated && !v.deprecated)) byMajor.set(major, v);
+  }
+  return [...byMajor.values()];
+}
+
+function toChange(name: string, declared: string | undefined, v: VersionInfo): Change {
+  return {
+    name,
+    from: declared ?? null,
+    to: v.version,
+    direct: declared !== undefined,
+    ...(v.deprecated ? { deprecated: true } : {}),
+  };
 }
 
 // Cheapest first. For equal scores the earlier (newer) version wins.
@@ -51,44 +81,37 @@ export async function candidatesFor(
   if (!needer || !needed || !current) return [];
   const out: Change[] = [];
 
-  // (a) a different version of the package that has the requirement
+  // (a) a different version of the package that has the requirement.
+  // If the user wrote this package themselves, never go below the version they chose.
   const neederDeclared = declaredSpec(manifest, needer.name);
-  const newestA = new Map<number, string>();
-  for (const v of await safeVersions(source, needer.name)) {
-    if (v.version === needer.version) continue;
+  const neederFloor = neederDeclared ? lowestVersionOf(neederDeclared.spec) : null;
+  const eligibleA = (await safeVersions(source, needer.name)).filter((v) => {
+    if (v.version === needer.version) return false;
+    if (neederFloor && semver.lt(v.version, neederFloor)) return false;
     const range = v.peerDependencies[needed.name];
-    if (range === undefined) {
-      if (semver.lt(v.version, needer.version)) continue; // older than the version that has the requirement
-    } else if (!semver.satisfies(current.version, range, { includePrerelease: true })) {
-      continue;
-    }
-    const major = semver.major(v.version);
-    if (!newestA.has(major)) newestA.set(major, v.version);
-  }
-  const a: Change[] = [...newestA.values()].map((version) => ({
-    name: needer.name,
-    from: neederDeclared?.spec ?? null,
-    to: version,
-    direct: Boolean(neederDeclared),
-  }));
-  out.push(...cheapest(a, MAX_NEEDER_OPTIONS));
+    if (range === undefined) return !semver.lt(v.version, needer.version);
+    return semver.satisfies(current.version, range, { includePrerelease: true });
+  });
+  out.push(
+    ...cheapest(
+      pickPerMajor(eligibleA).map((v) => toChange(needer.name, neederDeclared?.spec, v)),
+      MAX_NEEDER_OPTIONS,
+    ),
+  );
 
   // (b) a different version of the package that is required
   const neededDeclared = declaredSpec(manifest, needed.name);
-  const newestB = new Map<number, string>();
-  for (const v of await safeVersions(source, needed.name)) {
-    if (v.version === current.version) continue;
-    if (!semver.satisfies(v.version, needed.spec, { includePrerelease: true })) continue;
-    const major = semver.major(v.version);
-    if (!newestB.has(major)) newestB.set(major, v.version);
-  }
-  const b: Change[] = [...newestB.values()].map((version) => ({
-    name: needed.name,
-    from: neededDeclared?.spec ?? null,
-    to: version,
-    direct: Boolean(neededDeclared),
-  }));
-  out.push(...cheapest(b, MAX_NEEDED_OPTIONS));
+  const eligibleB = (await safeVersions(source, needed.name)).filter(
+    (v) =>
+      v.version !== current.version &&
+      semver.satisfies(v.version, needed.spec, { includePrerelease: true }),
+  );
+  out.push(
+    ...cheapest(
+      pickPerMajor(eligibleB).map((v) => toChange(needed.name, neededDeclared?.spec, v)),
+      MAX_NEEDED_OPTIONS,
+    ),
+  );
 
   return out;
 }

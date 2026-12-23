@@ -179,3 +179,25 @@ describe("ancient versions and errors", () => {
     if (r.status === "unsolved") expect(r.errors).toEqual(["No matching version found"]);
   });
 });
+
+describe("deprecated-only fixes", () => {
+  it("finds a fix that exists only in a deprecated version and flags it (case 005)", async () => {
+    const dep = (version: string, peers: Record<string, string> = {}): VersionInfo => ({
+      ...info(version, peers),
+      deprecated: true,
+    });
+    const world = fakeWorld({
+      eslint: [info("9.17.0"), dep("8.57.1")],
+      "eslint-config-airbnb-base": [info("15.0.0", { eslint: "^7.32.0 || ^8.2.0" })],
+    });
+    const r = await solveManifest(
+      { devDependencies: { eslint: "9.17.0", "eslint-config-airbnb-base": "15.0.0" } },
+      world,
+    );
+    expect(r.status).toBe("solved");
+    if (r.status !== "solved") return;
+    expect(r.solutions[0].changes).toEqual([
+      { name: "eslint", from: "9.17.0", to: "8.57.1", direct: true, deprecated: true },
+    ]);
+  });
+});

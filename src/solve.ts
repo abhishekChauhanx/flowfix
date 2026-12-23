@@ -114,7 +114,7 @@ export async function solveProject(projectDir: string, opts: SolveOptions = {}):
     manifest,
     {
       detect: (m) => detectManifest(m, { before: opts.before, lockfile }),
-      versions: (name) => getVersions(name, { before: opts.before }),
+      versions: (name) => getVersions(name, { before: opts.before, includeDeprecated: true }),
     },
     opts,
   );

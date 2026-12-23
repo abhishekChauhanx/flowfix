@@ -1,5 +1,5 @@
 import semver from "semver";
-import type { Change, Manifest } from "./types.js";
+import type { Change, Conflict, Manifest } from "./types.js";
 import { declaredSpec } from "./candidates.js";
 
 export function describeChange(c: Change): string {
@@ -40,6 +40,13 @@ export function warningsFor(changes: Change[]): string[] {
     .map((c) => `This lowers ${c.name} (you chose ${c.from}) to ${c.to}. Check that your code still works with it.`);
 }
 
+// Versions the maintainers marked deprecated: they install, but the user should know.
+export function deprecatedNotes(changes: Change[]): string[] {
+  return changes
+    .filter((c) => c.deprecated)
+    .map((c) => `${c.name}@${c.to} is marked deprecated by its maintainers. It installs, but plan to move off it.`);
+}
+
 // A fix is risky when it lowers a package you chose by 2 or more major versions.
 export function riskyReasons(changes: Change[]): string[] {
   const reasons: string[] = [];
@@ -53,4 +60,15 @@ export function riskyReasons(changes: Change[]): string[] {
     }
   }
   return reasons;
+}
+
+// What to tell the user when no verified fix was found within the search limits.
+export function unsolvedAdvice(conflict: Conflict): string[] {
+  const { needer, needed, current } = conflict;
+  if (!needer || !needed) return [];
+  const have = current ? `${current.name} ${current.version}` : needed.name;
+  return [
+    "peerfix did not find a safe combination within its search limits (up to 3 package changes and 40 install checks).",
+    `Next steps: ask the maintainers of ${needer.name} to support ${have}, or look for a replacement for ${needer.name}.`,
+  ];
 }

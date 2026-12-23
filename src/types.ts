@@ -4,6 +4,7 @@ export type Change = {
   from: string | null; // what package.json has now (null = package is new)
   to: string;          // what we propose
   direct: boolean;     // true if the user wrote this package in their package.json
+  deprecated?: boolean; // the maintainers marked this version deprecated
 };
 
 // A fix is a set of changes that together should make the install work.
