@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   VERSION,
@@ -9,6 +9,7 @@ import {
   describeChange,
   installCommands,
   warningsFor,
+  deprecatedNotes,
   riskyReasons,
 } from "./index.js";
 
@@ -70,14 +71,19 @@ async function main(): Promise<number> {
   console.log("\nRun:");
   for (const cmd of installCommands(recommended.changes, result.manifest)) console.log(`  ${cmd}`);
   for (const w of warningsFor(recommended.changes)) console.log(`\nNote: ${w}`);
+  for (const d of deprecatedNotes(recommended.changes)) console.log(`\nNote: ${d}`);
 
   const others = result.solutions.filter((s) => s !== recommended);
-  if (others.length) {
+  const shown = others.filter((s) => riskyReasons(s.changes).length === 0);
+  const hidden = others.length - shown.length;
+  if (shown.length) {
     console.log("\nOther verified options:");
-    for (const o of others) {
-      const risk = riskyReasons(o.changes).length ? " [risky]" : "";
-      console.log(`  - ${o.changes.map(describeChange).join("; ")}${risk}`);
-    }
+    for (const o of shown) console.log(`  - ${o.changes.map(describeChange).join("; ")}`);
+  }
+  if (hidden) {
+    console.log(
+      `\n(${hidden} more option${hidden === 1 ? "" : "s"} hidden: they lower packages you chose by 2 or more major versions.)`,
+    );
   }
 
   if (args.includes("--apply")) {

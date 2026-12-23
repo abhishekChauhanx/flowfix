@@ -12,6 +12,7 @@ export const WEIGHTS = {
   downgradeMinor: 8,
   downgradeMajor: 40,
   newDependency: 2,   // adding a package that was not in package.json
+  deprecated: 6,      // extra cost when the target version is marked deprecated
 } as const;
 
 function toVersion(spec: string): semver.SemVer | null {
@@ -24,7 +25,7 @@ function toVersion(spec: string): semver.SemVer | null {
   }
 }
 
-export function scoreChange(change: Change): number {
+function baseScore(change: Change): number {
   if (change.from === change.to) return 0;
   if (change.from === null) return WEIGHTS.perChange + WEIGHTS.newDependency;
 
@@ -47,6 +48,12 @@ export function scoreChange(change: Change): number {
       : WEIGHTS.downgradePatch;
   }
   return score;
+}
+
+export function scoreChange(change: Change): number {
+  const base = baseScore(change);
+  if (change.from === change.to) return base;
+  return base + (change.deprecated ? WEIGHTS.deprecated : 0);
 }
 
 export function scoreFix(fix: Fix): number {

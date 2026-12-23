@@ -40,6 +40,13 @@ export function warningsFor(changes: Change[]): string[] {
     .map((c) => `This lowers ${c.name} (you chose ${c.from}) to ${c.to}. Check that your code still works with it.`);
 }
 
+// Versions the maintainers marked deprecated: they install, but the user should know.
+export function deprecatedNotes(changes: Change[]): string[] {
+  return changes
+    .filter((c) => c.deprecated)
+    .map((c) => `${c.name}@${c.to} is marked deprecated by its maintainers. It installs, but plan to move off it.`);
+}
+
 // A fix is risky when it lowers a package you chose by 2 or more major versions.
 export function riskyReasons(changes: Change[]): string[] {
   const reasons: string[] = [];

@@ -45,3 +45,10 @@ describe("major distance", () => {
     expect(scoreChange(ch("p", "3.1.0", "4.0.0"))).toBeLessThan(scoreChange(ch("p", "3.1.0", "5.0.0")));
   });
 });
+
+describe("deprecated versions", () => {
+  it("cost more than the same change to a healthy version", () => {
+    const healthy = ch("a", "1.0.0", "2.0.0");
+    expect(scoreChange({ ...healthy, deprecated: true })).toBeGreaterThan(scoreChange(healthy));
+  });
+});

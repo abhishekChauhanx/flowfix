@@ -25,3 +25,14 @@ It only changes the peers themselves and often downgrades the user's package
 ## Open questions
 - Which Arborist options give a reliable dry-run? (check in Phase 2)
 - How to handle workspaces and overrides? (Phase 4)
+
+## Deprecated versions and floors (added after Phase 0 case 005)
+- Versions that maintainers marked deprecated are still candidates. Some real fixes exist only
+  there (every ESLint 8.x release is deprecated). They cost +6 in scoring, so a healthy version
+  always wins when one exists, and the report says when a fix uses one.
+- Within one major line the newest healthy version is preferred over a deprecated one.
+- When the package that has the requirement is one the user wrote in package.json, the solver never
+  proposes a version below the one the user chose. Older versions are allowed only for packages
+  npm pulled in on its own (case 001).
+- Alternatives that lower a user-chosen package by 2 or more major versions are hidden from the
+  list and counted instead.
