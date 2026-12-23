@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  ts-jest@29.1.0 needs jest ^29.0.0 (peer), but jest@30.0.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  ts-jest: 29.1.0 -> ^29.4.15
+
+Run:
+  npm install -D ts-jest@^29.4.15
+
+Other verified options:
+  - jest: 30.0.0 -> ^29.7.0
+  - ts-jest: 29.1.0 -> ^0.1.10; jest: 30.0.0 -> ^16.0.2; typescript: 5.5.4 -> ^2.0.10 [risky]
+
+Applied to package.json. Now run: npm install

@@ -1,0 +1,14 @@
+exit 0
+Conflict found (ERESOLVE)
+  eslint-plugin-import@2.29.1 needs eslint ^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 (peer), but eslint@9.17.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  eslint-plugin-import: 2.29.1 -> ^2.32.0
+
+Run:
+  npm install -D eslint-plugin-import@^2.32.0
+
+Other verified options:
+  - eslint-plugin-import: 2.29.1 -> ^0.13.0 [risky]
+
+Applied to package.json. Now run: npm install

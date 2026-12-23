@@ -1,0 +1,119 @@
+import semver from "semver";
+import { readFile, access } from "node:fs/promises";
+import { join } from "node:path";
+import type { Change, Conflict, DetectResult, Manifest } from "./types.js";
+import { declaredSpec, candidatesFor, type VersionSource } from "./candidates.js";
+import { detectManifest } from "./detect.js";
+import { getVersions } from "./registry.js";
+import { scoreFix } from "./score.js";
+
+export type Solution = { changes: Change[]; score: number };
+
+export type SolveResult =
+  | { status: "no-conflict" }
+  | { status: "solved"; conflict: Conflict; solutions: Solution[]; detections: number; manifest: Manifest }
+  | { status: "unsolved"; conflict: Conflict; detections: number; manifest: Manifest }
+  | { status: "error"; message: string };
+
+export type SolveOptions = {
+  before?: Date;
+  maxDepth?: number;       // most packages one fix may change
+  maxDetections?: number;  // most dry-run checks to spend
+  maxSolutions?: number;   // stop after this many verified fixes
+};
+
+export type SolveDeps = {
+  detect: (manifest: Manifest) => Promise<DetectResult>;
+  versions: VersionSource;
+};
+
+// Returns a copy of the manifest with the changes written in. The original is untouched.
+export function applyChanges(manifest: Manifest, changes: Change[]): Manifest {
+  const next: Manifest = JSON.parse(JSON.stringify(manifest));
+  for (const c of changes) {
+    const section = declaredSpec(next, c.name)?.section ?? "dependencies";
+    next[section] = { ...(next[section] ?? {}), [c.name]: `^${c.to}` };
+  }
+  return next;
+}
+
+// Two fixes in the same major lines count as the same idea.
+const keyOf = (changes: Change[]) =>
+  changes.map((c) => `${c.name}@${semver.major(c.to)}`).sort().join("|");
+
+// Cheapest-first search. npm's own resolver decides what counts as fixed.
+export async function solveManifest(
+  manifest: Manifest,
+  deps: SolveDeps,
+  opts: SolveOptions = {},
+): Promise<SolveResult> {
+  const maxDepth = opts.maxDepth ?? 3;
+  const maxDetections = opts.maxDetections ?? 40;
+  const maxSolutions = opts.maxSolutions ?? 3;
+
+  const first = await deps.detect(manifest);
+  if (first.status === "ok") return { status: "no-conflict" };
+  if (first.status === "error") return { status: "error", message: first.message };
+
+  const pending: { changes: Change[]; score: number }[] = [];
+  const seen = new Set<string>();
+  const solutions: Solution[] = [];
+  let detections = 1;
+
+  const expand = async (parent: Change[], parentManifest: Manifest, conflict: Conflict) => {
+    if (parent.length >= maxDepth) return;
+    for (const change of await candidatesFor(conflict, parentManifest, deps.versions)) {
+      if (parent.some((c) => c.name === change.name)) continue;
+      const changes = [...parent, change];
+      const key = keyOf(changes);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      pending.push({ changes, score: scoreFix({ changes }) });
+    }
+  };
+
+  await expand([], manifest, first.conflict);
+
+  while (pending.length && solutions.length < maxSolutions && detections < maxDetections) {
+    pending.sort((a, b) => a.score - b.score); // stable: ties keep insertion order
+    const next = pending.shift()!;
+    const changed = applyChanges(manifest, next.changes);
+    detections++;
+    const result = await deps.detect(changed);
+    if (result.status === "ok") solutions.push({ changes: next.changes, score: next.score });
+    else if (result.status === "conflict") await expand(next.changes, changed, result.conflict);
+  }
+
+  return solutions.length
+    ? { status: "solved", conflict: first.conflict, solutions, detections, manifest }
+    : { status: "unsolved", conflict: first.conflict, detections, manifest };
+}
+
+async function exists(path: string): Promise<boolean> {
+  try {
+    await access(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// The real thing: read the project, use npm's resolver and the real registry.
+export async function solveProject(projectDir: string, opts: SolveOptions = {}): Promise<SolveResult> {
+  let manifest: Manifest;
+  try {
+    manifest = JSON.parse(await readFile(join(projectDir, "package.json"), "utf8"));
+  } catch {
+    return { status: "error", message: `Cannot read package.json in ${projectDir}` };
+  }
+  const lock = join(projectDir, "package-lock.json");
+  const lockfile = (await exists(lock)) ? lock : undefined;
+  return solveManifest(
+    manifest,
+    {
+      detect: (m) => detectManifest(m, { before: opts.before, lockfile }),
+      versions: (name) => getVersions(name, { before: opts.before }),
+    },
+    opts,
+  );
+}

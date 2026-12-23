@@ -7,6 +7,7 @@ export const WEIGHTS = {
   patch: 1,
   minor: 3,
   major: 10,
+  extraMajor: 4,      // each additional major version beyond the first
   downgradePatch: 2,  // extra cost when we lower a package the USER chose
   downgradeMinor: 8,
   downgradeMajor: 40,
@@ -36,6 +37,9 @@ export function scoreChange(change: Change): number {
   const size = diff.includes("major") ? "major" : diff.includes("minor") ? "minor" : "patch";
 
   let score = WEIGHTS.perChange + WEIGHTS[size];
+  if (size === "major") {
+    score += WEIGHTS.extraMajor * Math.max(0, Math.abs(to.major - from.major) - 1);
+  }
   if (change.direct && semver.lt(to, from)) {
     score +=
       size === "major" ? WEIGHTS.downgradeMajor

@@ -7,7 +7,7 @@
     "test": "vitest run",
     "build": "tsup src/cli.ts src/index.ts --format esm --target node20 --clean",
     "typecheck": "tsc --noEmit",
-    "test:net": "PEERFIX_NET=1 vitest run test/detect.net.test.ts"
+    "test:net": "PEERFIX_NET=1 vitest run .net.test.ts"
   },
   "keywords": [],
   "type": "module",
@@ -21,6 +21,7 @@
   "private": true,
   "dependencies": {
     "@npmcli/arborist": "^10.0.5",
+    "pacote": "^22.0.2",
     "semver": "^7.8.6"
   },
   "devDependencies": {

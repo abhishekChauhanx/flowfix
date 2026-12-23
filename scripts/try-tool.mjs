@@ -25,6 +25,7 @@ for (const name of names) {
   const src = join("cases", name);
   const meta = JSON.parse(readFileSync(join(src, "case.json"), "utf8"));
   const before = meta.before ?? "2026-12-21";
+  process.env.PEERFIX_BEFORE = before;
   process.stdout.write(`${toolName} on ${name} ... `);
 
   const work = mkdtempSync(join(tmpdir(), "pf-"));

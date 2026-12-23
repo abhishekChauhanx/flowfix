@@ -39,3 +39,9 @@ describe("scoring", () => {
     expect(rankFixes([costly, cheap])[0]).toBe(cheap);
   });
 });
+
+describe("major distance", () => {
+  it("prefers the smaller major jump", () => {
+    expect(scoreChange(ch("p", "3.1.0", "4.0.0"))).toBeLessThan(scoreChange(ch("p", "3.1.0", "5.0.0")));
+  });
+});

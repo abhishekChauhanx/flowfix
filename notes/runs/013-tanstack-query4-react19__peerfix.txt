@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  @tanstack/react-query@4.36.1 needs react ^16.8.0 || ^17.0.0 || ^18.0.0 (peer), but react@19.0.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  @tanstack/react-query: 4.36.1 -> ^4.44.0
+
+Run:
+  npm install @tanstack/react-query@^4.44.0
+
+Other verified options:
+  - @tanstack/react-query: 4.36.1 -> ^5.108.9
+  - react: 19.0.0 -> ^18.3.1; react-dom: 19.0.0 -> ^18.3.1
+
+Applied to package.json. Now run: npm install

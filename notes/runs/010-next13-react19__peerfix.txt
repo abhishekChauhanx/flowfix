@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  next@13.5.6 needs react ^18.2.0 (peer), but react@19.0.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  next: 13.5.6 -> ^15.5.31
+
+Run:
+  npm install next@^15.5.31
+
+Other verified options:
+  - next: 13.5.6 -> ^16.5.3
+  - next: 13.5.6 -> ^1.2.3 [risky]
+
+Applied to package.json. Now run: npm install

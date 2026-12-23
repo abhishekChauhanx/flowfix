@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  ts-jest@29.2.5 needs typescript >=4.3 <6 (peer), but typescript@6.0.3 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  ts-jest: 29.2.5 -> ^29.4.15
+
+Run:
+  npm install -D ts-jest@^29.4.15
+
+Other verified options:
+  - typescript: 6.0.3 -> ^5.9.3
+  - typescript: 6.0.3 -> ^4.9.5 [risky]
+
+Applied to package.json. Now run: npm install

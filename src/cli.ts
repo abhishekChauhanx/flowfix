@@ -1,5 +1,16 @@
 #!/usr/bin/env node
-import { VERSION, detectConflict, describeConflict } from "./index.js";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import {
+  VERSION,
+  solveProject,
+  applyChanges,
+  describeConflict,
+  describeChange,
+  installCommands,
+  warningsFor,
+  riskyReasons,
+} from "./index.js";
 
 function option(args: string[], name: string): string | undefined {
   const i = args.indexOf(name);
@@ -13,15 +24,15 @@ async function main(): Promise<number> {
     return 0;
   }
   if (args[0] !== "fix") {
-    console.log(`peerfix ${VERSION}\n\nUsage: peerfix fix [--path DIR] [--before YYYY-MM-DD]`);
+    console.log(`peerfix ${VERSION}\n\nUsage: peerfix fix [--path DIR] [--before YYYY-MM-DD] [--apply]`);
     return args.length === 0 ? 0 : 2;
   }
 
   const dir = option(args, "--path") ?? process.cwd();
-  const before = option(args, "--before");
-  const result = await detectConflict(dir, before ? { before: new Date(before) } : {});
+  const before = option(args, "--before") ?? (process.env.PEERFIX_BEFORE || undefined);
+  const result = await solveProject(dir, before ? { before: new Date(before) } : {});
 
-  if (result.status === "ok") {
+  if (result.status === "no-conflict") {
     console.log("No conflict found. Nothing to fix.");
     return 0;
   }
@@ -29,10 +40,53 @@ async function main(): Promise<number> {
     console.error(`Could not analyse the project: ${result.message}`);
     return 3;
   }
+
   console.log("Conflict found (ERESOLVE)");
-  console.log(`  ${describeConflict(result.conflict)}`);
-  console.log("\nThe fix search is not built yet. This is the first step.");
-  return 1;
+  console.log(`  ${describeConflict(result.conflict)}\n`);
+
+  if (result.status === "unsolved") {
+    console.log(`No verified fix found (${result.detections} combinations checked).`);
+    return 1;
+  }
+
+  const recommended = result.solutions.find((s) => riskyReasons(s.changes).length === 0);
+
+  if (!recommended) {
+    const [only] = result.solutions;
+    const owner = result.conflict.needer?.name;
+    console.log("No recommended fix.");
+    console.log("The only option that installs would be risky:");
+    for (const reason of riskyReasons(only.changes)) console.log(`  - ${reason}`);
+    console.log("\nOption (not recommended):");
+    for (const c of only.changes) console.log(`  ${describeChange(c)}`);
+    if (owner) console.log(`\nA better route may be to ask the maintainers of ${owner} to support the version you use.`);
+    return 1;
+  }
+
+  const n = recommended.changes.length;
+  console.log(`Best fix (verified with a dry-run install, ${n} change${n === 1 ? "" : "s"}):`);
+  for (const c of recommended.changes) console.log(`  ${describeChange(c)}`);
+  console.log("\nRun:");
+  for (const cmd of installCommands(recommended.changes, result.manifest)) console.log(`  ${cmd}`);
+  for (const w of warningsFor(recommended.changes)) console.log(`\nNote: ${w}`);
+
+  const others = result.solutions.filter((s) => s !== recommended);
+  if (others.length) {
+    console.log("\nOther verified options:");
+    for (const o of others) {
+      const risk = riskyReasons(o.changes).length ? " [risky]" : "";
+      console.log(`  - ${o.changes.map(describeChange).join("; ")}${risk}`);
+    }
+  }
+
+  if (args.includes("--apply")) {
+    const next = applyChanges(result.manifest, recommended.changes);
+    await writeFile(join(dir, "package.json"), JSON.stringify(next, null, 2) + "\n");
+    console.log("\nApplied to package.json. Now run: npm install");
+  } else {
+    console.log("\nThis checks that the install resolves. Run your tests before committing.");
+  }
+  return 0;
 }
 
 main().then((code) => process.exit(code));

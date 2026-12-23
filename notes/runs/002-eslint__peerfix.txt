@@ -1,0 +1,5 @@
+exit 1
+Conflict found (ERESOLVE)
+  npm reports a dependency conflict (details not available).
+
+No verified fix found (1 combinations checked).

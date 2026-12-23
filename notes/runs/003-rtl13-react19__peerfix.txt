@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  @testing-library/react@13.4.0 needs react ^18.0.0 (peer), but react@19.0.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  @testing-library/react: 13.4.0 -> ^16.3.3
+
+Run:
+  npm install @testing-library/react@^16.3.3
+
+Other verified options:
+  - @testing-library/react: 13.4.0 -> ^11.2.7 [risky]
+  - @testing-library/react: 13.4.0 -> ^10.4.9 [risky]
+
+Applied to package.json. Now run: npm install

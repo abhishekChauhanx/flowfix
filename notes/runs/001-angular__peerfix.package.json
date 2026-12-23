@@ -1,0 +1,8 @@
+{
+  "name": "case-001",
+  "version": "1.0.0",
+  "dependencies": {
+    "@aposin/ng-aquila": "16.10.0",
+    "@angular/common": "^16.2.12"
+  }
+}

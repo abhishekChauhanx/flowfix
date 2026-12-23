@@ -1,0 +1,11 @@
+{
+  "name": "case",
+  "version": "1.0.0",
+  "dependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "enzyme": "3.11.0",
+    "enzyme-adapter-react-16": "1.15.8"
+  },
+  "devDependencies": {}
+}

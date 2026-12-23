@@ -1,0 +1,11 @@
+exit 0
+Conflict found (ERESOLVE)
+  @angular/common@17.3.12 needs @angular/core 17.3.12 (peer), but @angular/core@16.2.12 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  @angular/common: (not in package.json) -> ^16.2.12
+
+Run:
+  npm install @angular/common@^16.2.12
+
+Applied to package.json. Now run: npm install

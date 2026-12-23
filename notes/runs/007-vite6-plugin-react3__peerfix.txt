@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  @vitejs/plugin-react@3.1.0 needs vite ^4.1.0-beta.0 (peer), but vite@6.0.3 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  @vitejs/plugin-react: 3.1.0 -> ^4.7.0
+
+Run:
+  npm install -D @vitejs/plugin-react@^4.7.0
+
+Other verified options:
+  - @vitejs/plugin-react: 3.1.0 -> ^5.2.0
+  - @vitejs/plugin-react: 3.1.0 -> ^1.3.2 [risky]
+
+Applied to package.json. Now run: npm install

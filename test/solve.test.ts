@@ -1,0 +1,143 @@
+import { describe, it, expect } from "vitest";
+import semver from "semver";
+import { solveManifest, applyChanges } from "../src/solve.js";
+import type { SolveDeps } from "../src/solve.js";
+import type { DetectResult, Manifest } from "../src/types.js";
+import type { VersionInfo } from "../src/registry.js";
+
+const info = (version: string, peers: Record<string, string> = {}): VersionInfo => ({
+  version,
+  peerDependencies: peers,
+  optionalPeers: [],
+  deprecated: false,
+});
+
+// A tiny pretend npm: only direct dependencies, peers checked against direct dependencies.
+function fakeWorld(registry: Record<string, VersionInfo[]>): SolveDeps {
+  const resolve = (name: string, spec: string) =>
+    semver.maxSatisfying((registry[name] ?? []).map((v) => v.version), spec);
+  return {
+    versions: async (name) => registry[name] ?? [],
+    detect: async (m: Manifest): Promise<DetectResult> => {
+      const direct: Record<string, string> = { ...m.dependencies, ...m.devDependencies };
+      for (const [name, spec] of Object.entries(direct)) {
+        const version = resolve(name, spec);
+        const meta = (registry[name] ?? []).find((v) => v.version === version);
+        for (const [peer, range] of Object.entries(meta?.peerDependencies ?? {})) {
+          if (!(peer in direct)) continue;
+          const peerVersion = resolve(peer, direct[peer]);
+          if (!peerVersion || !semver.satisfies(peerVersion, range)) {
+            return {
+              status: "conflict",
+              conflict: {
+                code: "ERESOLVE",
+                needer: { name, version: version ?? "" },
+                needed: { name: peer, spec: range, type: "peer" },
+                current: { name: peer, version: peerVersion ?? "" },
+                fields: [],
+              },
+            };
+          }
+        }
+      }
+      return { status: "ok" };
+    },
+  };
+}
+
+describe("applyChanges", () => {
+  it("edits the right section and leaves the original alone", () => {
+    const original: Manifest = { devDependencies: { a: "1.0.0" } };
+    const next = applyChanges(original, [
+      { name: "a", from: "1.0.0", to: "2.0.0", direct: true },
+      { name: "b", from: null, to: "3.1.0", direct: false },
+    ]);
+    expect(next.devDependencies.a).toBe("^2.0.0");
+    expect(next.dependencies.b).toBe("^3.1.0");
+    expect(original).toEqual({ devDependencies: { a: "1.0.0" } });
+  });
+});
+
+describe("solveManifest", () => {
+  it("reports no conflict when there is none", async () => {
+    const world = fakeWorld({ x: [info("1.0.0")] });
+    const r = await solveManifest({ dependencies: { x: "1.0.0" } }, world);
+    expect(r.status).toBe("no-conflict");
+  });
+
+  it("upgrades the old plugin instead of downgrading the user's eslint (case 006)", async () => {
+    const world = fakeWorld({
+      eslint: [info("9.17.0"), info("8.57.1")],
+      "eslint-plugin-react": [info("7.37.5", { eslint: "^8 || ^9" }), info("7.33.2", { eslint: "^8" })],
+    });
+    const r = await solveManifest(
+      { devDependencies: { eslint: "9.17.0", "eslint-plugin-react": "7.33.2" } },
+      world,
+    );
+    expect(r.status).toBe("solved");
+    if (r.status !== "solved") return;
+    expect(r.solutions[0].changes).toEqual([
+      { name: "eslint-plugin-react", from: "7.33.2", to: "7.37.5", direct: true },
+    ]);
+    // the downgrade of eslint is still offered, but ranked behind
+    expect(r.solutions.length).toBeGreaterThan(1);
+  });
+
+  it("finds a two-change fix by following the new conflict (case 014)", async () => {
+    const world = fakeWorld({
+      react: [info("19.0.0"), info("18.3.1")],
+      redux: [info("5.0.1"), info("4.2.1")],
+      "react-redux": [
+        info("9.2.0", { react: "^18 || ^19", redux: "^5.0.0" }),
+        info("7.2.9", { react: "^16.8.3 || ^17 || ^18" }),
+      ],
+    });
+    const r = await solveManifest(
+      { dependencies: { react: "19.0.0", "react-redux": "7.2.9", redux: "4.2.1" } },
+      world,
+    );
+    expect(r.status).toBe("solved");
+    if (r.status !== "solved") return;
+    expect(r.solutions[0].changes.map((c) => c.name).sort()).toEqual(["react-redux", "redux"]);
+  });
+
+  it("says unsolved when nothing satisfies everyone (case 015 style)", async () => {
+    const world = fakeWorld({
+      react: [info("19.0.0")],
+      "enzyme-adapter": [info("1.15.8", { react: "^16" })],
+    });
+    const r = await solveManifest(
+      { dependencies: { react: "19.0.0", "enzyme-adapter": "1.15.8" } },
+      world,
+    );
+    expect(r.status).toBe("unsolved");
+  });
+
+  it("passes a detector error straight through", async () => {
+    const world = fakeWorld({});
+    world.detect = async () => ({ status: "error", message: "boom" });
+    expect(await solveManifest({}, world)).toEqual({ status: "error", message: "boom" });
+  });
+});
+
+describe("alternatives", () => {
+  it("offers different fixes, not patch variants of the same one", async () => {
+    const world = fakeWorld({
+      eslint: [info("9.17.0"), info("8.57.1")],
+      "eslint-plugin-react": [
+        info("7.37.5", { eslint: "^8 || ^9" }),
+        info("7.37.4", { eslint: "^8 || ^9" }),
+        info("7.37.3", { eslint: "^8 || ^9" }),
+        info("7.33.2", { eslint: "^8" }),
+      ],
+    });
+    const r = await solveManifest(
+      { devDependencies: { eslint: "9.17.0", "eslint-plugin-react": "7.33.2" } },
+      world,
+    );
+    expect(r.status).toBe("solved");
+    if (r.status !== "solved") return;
+    expect(r.solutions.length).toBe(2);
+    expect(r.solutions[0].changes[0].to).toBe("7.37.5");
+  });
+});

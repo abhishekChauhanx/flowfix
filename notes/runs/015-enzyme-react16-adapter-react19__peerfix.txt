@@ -1,0 +1,14 @@
+exit 1
+Conflict found (ERESOLVE)
+  enzyme-adapter-react-16@1.15.8 needs react ^16.0.0-0 (peer), but react@19.0.0 is already in the tree.
+
+No recommended fix.
+The only option that installs would be risky:
+  - lowers react from 19.0.0 to 16.14.0 (3 major versions)
+  - lowers react-dom from 19.0.0 to 16.14.0 (3 major versions)
+
+Option (not recommended):
+  react: 19.0.0 -> ^16.14.0
+  react-dom: 19.0.0 -> ^16.14.0
+
+A better route may be to ask the maintainers of enzyme-adapter-react-16 to support the version you use.

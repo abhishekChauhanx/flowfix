@@ -1,11 +1,12 @@
 import Arborist from "@npmcli/arborist";
-import { mkdtemp, copyFile, rm, access } from "node:fs/promises";
+import { mkdtemp, copyFile, rm, access, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Conflict, DetectResult, PackageRef } from "./types.js";
+import type { Conflict, DetectResult, Manifest, PackageRef } from "./types.js";
 
 export type DetectOptions = {
-  before?: Date; // resolve as the registry looked on this date (used for repeatable tests)
+  before?: Date;     // resolve as the registry looked on this date (repeatable tests)
+  lockfile?: string; // path to a package-lock.json to copy into the sandbox
 };
 
 async function exists(path: string): Promise<boolean> {
@@ -49,16 +50,15 @@ export function describeConflict(c: Conflict): string {
   return left + right + ".";
 }
 
-// Runs npm's own resolver in a temporary copy. Never touches the real project.
-export async function detectConflict(
-  projectDir: string,
+// Runs npm's own resolver on a manifest in a temporary folder. Never touches real files.
+export async function detectManifest(
+  manifest: Manifest,
   opts: DetectOptions = {},
 ): Promise<DetectResult> {
   const sandbox = await mkdtemp(join(tmpdir(), "peerfix-"));
   try {
-    await copyFile(join(projectDir, "package.json"), join(sandbox, "package.json"));
-    const lock = join(projectDir, "package-lock.json");
-    if (await exists(lock)) await copyFile(lock, join(sandbox, "package-lock.json"));
+    await writeFile(join(sandbox, "package.json"), JSON.stringify(manifest, null, 2));
+    if (opts.lockfile) await copyFile(opts.lockfile, join(sandbox, "package-lock.json"));
 
     const arb = new Arborist({
       path: sandbox,
@@ -75,4 +75,22 @@ export async function detectConflict(
   } finally {
     await rm(sandbox, { recursive: true, force: true });
   }
+}
+
+// Same, but starting from a project folder.
+export async function detectConflict(
+  projectDir: string,
+  opts: DetectOptions = {},
+): Promise<DetectResult> {
+  let manifest: Manifest;
+  try {
+    manifest = JSON.parse(await readFile(join(projectDir, "package.json"), "utf8"));
+  } catch (err: any) {
+    return {
+      status: "error",
+      message: `Cannot read package.json in ${projectDir}: ${err?.message ?? err}`,
+    };
+  }
+  const lock = join(projectDir, "package-lock.json");
+  return detectManifest(manifest, { ...opts, ...((await exists(lock)) ? { lockfile: lock } : {}) });
 }

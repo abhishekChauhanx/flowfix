@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  @nestjs/core@10.4.0 needs @nestjs/common ^10.0.0 (peer), but @nestjs/common@11.0.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  @nestjs/core: 10.4.0 -> ^11.2.14
+
+Run:
+  npm install @nestjs/core@^11.2.14
+
+Other verified options:
+  - @nestjs/core: 10.4.0 -> ^12.0.0; @nestjs/common: 11.0.0 -> ^12.7.3
+  - @nestjs/common: 11.0.0 -> ^10.4.22
+
+Applied to package.json. Now run: npm install

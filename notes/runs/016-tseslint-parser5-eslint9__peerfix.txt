@@ -1,0 +1,14 @@
+exit 0
+Conflict found (ERESOLVE)
+  @typescript-eslint/parser@5.62.0 needs eslint ^6.0.0 || ^7.0.0 || ^8.0.0 (peer), but eslint@9.17.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  @typescript-eslint/parser: 5.62.0 -> ^8.76.0
+
+Run:
+  npm install -D @typescript-eslint/parser@^8.76.0
+
+Other verified options:
+  - @typescript-eslint/parser: 5.62.0 -> ^0.2.1 [risky]
+
+Applied to package.json. Now run: npm install

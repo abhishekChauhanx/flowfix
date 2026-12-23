@@ -26,3 +26,6 @@ export type DetectResult =
   | { status: "ok" }
   | { status: "conflict"; conflict: Conflict }
   | { status: "error"; message: string };
+
+// The parsed contents of a package.json.
+export type Manifest = Record<string, any>;

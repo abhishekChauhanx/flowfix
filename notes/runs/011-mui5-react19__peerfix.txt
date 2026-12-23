@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  @mui/material@5.15.0 needs react ^17.0.0 || ^18.0.0 (peer), but react@19.0.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  @mui/material: 5.15.0 -> ^5.18.0
+
+Run:
+  npm install @mui/material@^5.18.0
+
+Other verified options:
+  - @mui/material: 5.15.0 -> ^6.5.0
+  - @mui/material: 5.15.0 -> ^7.3.11
+
+Applied to package.json. Now run: npm install

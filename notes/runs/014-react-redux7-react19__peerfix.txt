@@ -1,0 +1,16 @@
+exit 0
+Conflict found (ERESOLVE)
+  react-redux@7.2.9 needs react ^16.8.3 || ^17 || ^18 (peer), but react@19.0.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 2 changes):
+  react-redux: 7.2.9 -> ^9.3.2
+  redux: 4.2.1 -> ^5.0.1
+
+Run:
+  npm install react-redux@^9.3.2 redux@^5.0.1
+
+Other verified options:
+  - react: 19.0.0 -> ^18.3.1; react-dom: 19.0.0 -> ^18.3.1
+  - react: 19.0.0 -> ^17.0.2; react-dom: 19.0.0 -> ^17.0.2 [risky]
+
+Applied to package.json. Now run: npm install

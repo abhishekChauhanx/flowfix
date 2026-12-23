@@ -1,0 +1,5 @@
+exit 1
+Conflict found (ERESOLVE)
+  eslint-config-airbnb-base@15.0.0 needs eslint ^7.32.0 || ^8.2.0 (peer), but eslint@9.17.0 is already in the tree.
+
+No verified fix found (1 combinations checked).

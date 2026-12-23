@@ -1,0 +1,15 @@
+exit 0
+Conflict found (ERESOLVE)
+  eslint-plugin-react@7.33.2 needs eslint ^3 || ^4 || ^5 || ^6 || ^7 || ^8 (peer), but eslint@9.17.0 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  eslint-plugin-react: 7.33.2 -> ^7.37.5
+
+Run:
+  npm install -D eslint-plugin-react@^7.37.5
+
+Other verified options:
+  - eslint-plugin-react: 7.33.2 -> ^5.2.2 [risky]
+  - eslint-plugin-react: 7.33.2 -> ^4.3.0 [risky]
+
+Applied to package.json. Now run: npm install

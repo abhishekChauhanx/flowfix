@@ -1,0 +1,17 @@
+exit 0
+Conflict found (ERESOLVE)
+  react-scripts@5.0.1 needs typescript ^3.2.1 || ^4 (peerOptional), but typescript@5.4.5 is already in the tree.
+
+Best fix (verified with a dry-run install, 1 change):
+  typescript: 5.4.5 -> ^4.9.5
+
+Run:
+  npm install typescript@^4.9.5
+
+Note: This lowers typescript (you chose 5.4.5) to 4.9.5. Check that your code still works with it.
+
+Other verified options:
+  - typescript: 5.4.5 -> ^3.9.10 [risky]
+  - react-scripts: 5.0.1 -> ^2.1.8 [risky]
+
+Applied to package.json. Now run: npm install

@@ -1,0 +1,9 @@
+{
+  "name": "case",
+  "version": "1.0.0",
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "6.0.3",
+    "@vitejs/plugin-react": "^4.7.0"
+  }
+}
