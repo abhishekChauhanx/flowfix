@@ -141,3 +141,41 @@ describe("alternatives", () => {
     expect(r.solutions[0].changes[0].to).toBe("7.37.5");
   });
 });
+
+describe("ancient versions and errors", () => {
+  it("does not offer very old versions that never had the requirement", async () => {
+    const world = fakeWorld({
+      eslint: [info("9.17.0"), info("8.57.1")],
+      "eslint-plugin-react": [
+        info("7.37.5", { eslint: "^8 || ^9" }),
+        info("7.33.2", { eslint: "^8" }),
+        info("1.0.0"),
+      ],
+    });
+    const r = await solveManifest(
+      { devDependencies: { eslint: "9.17.0", "eslint-plugin-react": "7.33.2" } },
+      world,
+    );
+    expect(r.status).toBe("solved");
+    if (r.status !== "solved") return;
+    expect(r.solutions.flatMap((s) => s.changes.map((c) => c.to))).not.toContain("1.0.0");
+  });
+
+  it("reports why nothing could be verified when npm errors out", async () => {
+    let calls = 0;
+    const base = fakeWorld({
+      react: [info("19.0.0"), info("16.14.0")],
+      adapter: [info("1.0.0", { react: "^16" })],
+    });
+    const deps: SolveDeps = {
+      versions: base.versions,
+      detect: async (m) =>
+        calls++ === 0
+          ? base.detect(m)
+          : { status: "error", message: "No matching version found\nmore detail" },
+    };
+    const r = await solveManifest({ dependencies: { react: "19.0.0", adapter: "1.0.0" } }, deps);
+    expect(r.status).toBe("unsolved");
+    if (r.status === "unsolved") expect(r.errors).toEqual(["No matching version found"]);
+  });
+});

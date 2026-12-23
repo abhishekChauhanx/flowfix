@@ -57,7 +57,11 @@ export async function candidatesFor(
   for (const v of await safeVersions(source, needer.name)) {
     if (v.version === needer.version) continue;
     const range = v.peerDependencies[needed.name];
-    if (range !== undefined && !semver.satisfies(current.version, range, { includePrerelease: true })) continue;
+    if (range === undefined) {
+      if (semver.lt(v.version, needer.version)) continue; // older than the version that has the requirement
+    } else if (!semver.satisfies(current.version, range, { includePrerelease: true })) {
+      continue;
+    }
     const major = semver.major(v.version);
     if (!newestA.has(major)) newestA.set(major, v.version);
   }

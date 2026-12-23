@@ -4,6 +4,6 @@
   "type": "downgrade",
   "before": "2026-12-21",
   "knownFix": "eslint@8.57.1",
-  "fixVerified": false,
+  "fixVerified": true,
   "source": "assistant-suggested combination, verified on this machine"
 }

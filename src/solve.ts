@@ -12,7 +12,7 @@ export type Solution = { changes: Change[]; score: number };
 export type SolveResult =
   | { status: "no-conflict" }
   | { status: "solved"; conflict: Conflict; solutions: Solution[]; detections: number; manifest: Manifest }
-  | { status: "unsolved"; conflict: Conflict; detections: number; manifest: Manifest }
+  | { status: "unsolved"; conflict: Conflict; detections: number; manifest: Manifest; errors: string[] }
   | { status: "error"; message: string };
 
 export type SolveOptions = {
@@ -59,6 +59,7 @@ export async function solveManifest(
   const seen = new Set<string>();
   const solutions: Solution[] = [];
   let detections = 1;
+  const errors = new Set<string>();
 
   const expand = async (parent: Change[], parentManifest: Manifest, conflict: Conflict) => {
     if (parent.length >= maxDepth) return;
@@ -82,11 +83,12 @@ export async function solveManifest(
     const result = await deps.detect(changed);
     if (result.status === "ok") solutions.push({ changes: next.changes, score: next.score });
     else if (result.status === "conflict") await expand(next.changes, changed, result.conflict);
+    else if (result.status === "error") errors.add(result.message.split("\n")[0]);
   }
 
   return solutions.length
     ? { status: "solved", conflict: first.conflict, solutions, detections, manifest }
-    : { status: "unsolved", conflict: first.conflict, detections, manifest };
+    : { status: "unsolved", conflict: first.conflict, detections, manifest, errors: [...errors].slice(0, 3) };
 }
 
 async function exists(path: string): Promise<boolean> {

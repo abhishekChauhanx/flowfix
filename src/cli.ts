@@ -46,6 +46,7 @@ async function main(): Promise<number> {
 
   if (result.status === "unsolved") {
     console.log(`No verified fix found (${result.detections} combinations checked).`);
+    for (const e of result.errors) console.log("Note: npm could not finish checking one option: " + e);
     return 1;
   }
 
