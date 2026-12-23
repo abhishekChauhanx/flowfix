@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "build": "tsup src/cli.ts src/index.ts --format esm --target node20 --clean",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:net": "PEERFIX_NET=1 vitest run test/detect.net.test.ts"
   },
   "keywords": [],
   "type": "module",
