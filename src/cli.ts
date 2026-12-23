@@ -11,6 +11,7 @@ import {
   warningsFor,
   deprecatedNotes,
   riskyReasons,
+  unsolvedAdvice,
 } from "./index.js";
 
 function option(args: string[], name: string): string | undefined {
@@ -48,6 +49,7 @@ async function main(): Promise<number> {
   if (result.status === "unsolved") {
     console.log(`No verified fix found (${result.detections} combinations checked).`);
     for (const e of result.errors) console.log("Note: npm could not finish checking one option: " + e);
+    for (const line of unsolvedAdvice(result.conflict)) console.log(line);
     return 1;
   }
 
