@@ -26,12 +26,12 @@ async function main(): Promise<number> {
     return 0;
   }
   if (args[0] !== "fix") {
-    console.log(`peerfix ${VERSION}\n\nUsage: peerfix fix [--path DIR] [--before YYYY-MM-DD] [--apply]`);
+    console.log(`flowfix ${VERSION}\n\nUsage: flowfix fix [--path DIR] [--before YYYY-MM-DD] [--apply]`);
     return args.length === 0 ? 0 : 2;
   }
 
   const dir = option(args, "--path") ?? process.cwd();
-  const before = option(args, "--before") ?? (process.env.PEERFIX_BEFORE || undefined);
+  const before = option(args, "--before") ?? (process.env.FLOWFIX_BEFORE || undefined);
   const result = await solveProject(dir, before ? { before: new Date(before) } : {});
 
   if (result.status === "no-conflict") {

@@ -10,7 +10,7 @@ const names = readdirSync(casesDir).filter((n) => /^\d{3}-/.test(n)).sort();
 const solvedFixable: string[] = [];
 let fixable = 0;
 
-describe.skipIf(!process.env.PEERFIX_NET)("solver on the real cases (needs internet)", () => {
+describe.skipIf(!process.env.FLOWFIX_NET)("solver on the real cases (needs internet)", () => {
   for (const name of names) {
     const dir = join(casesDir, name);
     const meta = JSON.parse(readFileSync(join(dir, "case.json"), "utf8"));

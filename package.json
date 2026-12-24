@@ -1,5 +1,5 @@
 {
-  "name": "peerfix",
+  "name": "flowfix",
   "version": "0.0.1",
   "description": "Finds a verified fix when npm install fails with ERESOLVE",
   "main": "dist/index.js",
@@ -7,7 +7,7 @@
     "test": "vitest run",
     "build": "tsup src/cli.ts src/index.ts --format esm --target node22 --clean",
     "typecheck": "tsc --noEmit",
-    "test:net": "PEERFIX_NET=1 vitest run .net.test.ts"
+    "test:net": "FLOWFIX_NET=1 vitest run .net.test.ts"
   },
   "keywords": [],
   "type": "module",
@@ -16,7 +16,7 @@
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "bin": {
-    "peerfix": "dist/cli.js"
+    "flowfix": "dist/cli.js"
   },
   "private": true,
   "dependencies": {

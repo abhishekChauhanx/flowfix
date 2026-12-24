@@ -9,7 +9,8 @@ Run:
   npm install -D eslint-plugin-react@^7.37.5
 
 Other verified options:
-  - eslint-plugin-react: 7.33.2 -> ^5.2.2 [risky]
-  - eslint-plugin-react: 7.33.2 -> ^4.3.0 [risky]
+  - eslint: 9.17.0 -> ^8.57.1
+
+(1 more option hidden: they lower packages you chose by 2 or more major versions.)
 
 Applied to package.json. Now run: npm install

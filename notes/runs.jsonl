@@ -79,3 +79,4 @@
 {"case":"015-enzyme-react16-adapter-react19","tool":"flowfix","outcome":"NO-FIX","toolExit":1,"changed":false}
 {"case":"016-tseslint-parser5-eslint9","tool":"flowfix","outcome":"VERIFIED","toolExit":0,"changed":true}
 {"case":"017-eslint9-plugin-import-old","tool":"flowfix","outcome":"VERIFIED","toolExit":0,"changed":true}
+{"case":"006-eslint9-plugin-react-old","tool":"flowfix","outcome":"VERIFIED","toolExit":0,"changed":true}

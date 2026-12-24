@@ -8,7 +8,7 @@ const casesDir = fileURLToPath(new URL("../cases/", import.meta.url));
 const names = readdirSync(casesDir).filter((n) => /^\d{3}-/.test(n)).sort();
 const explained: string[] = [];
 
-describe.skipIf(!process.env.PEERFIX_NET)("detector on the real cases (needs internet)", () => {
+describe.skipIf(!process.env.FLOWFIX_NET)("detector on the real cases (needs internet)", () => {
   for (const name of names) {
     it(`${name} is detected as a conflict`, { timeout: 240000 }, async () => {
       const dir = join(casesDir, name);
