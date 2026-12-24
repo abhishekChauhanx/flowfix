@@ -55,7 +55,7 @@ export async function detectManifest(
   manifest: Manifest,
   opts: DetectOptions = {},
 ): Promise<DetectResult> {
-  const sandbox = await mkdtemp(join(tmpdir(), "peerfix-"));
+  const sandbox = await mkdtemp(join(tmpdir(), "flowfix-"));
   try {
     await writeFile(join(sandbox, "package.json"), JSON.stringify(manifest, null, 2));
     if (opts.lockfile) await copyFile(opts.lockfile, join(sandbox, "package-lock.json"));

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getVersions } from "../src/registry.js";
 
-describe.skipIf(!process.env.PEERFIX_NET)("registry client (needs internet)", () => {
+describe.skipIf(!process.env.FLOWFIX_NET)("registry client (needs internet)", () => {
   it("reads real peer ranges for @angular/common", { timeout: 120000 }, async () => {
     const v = await getVersions("@angular/common");
     expect(v.length).toBeGreaterThan(50);

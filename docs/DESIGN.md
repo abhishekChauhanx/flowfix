@@ -1,4 +1,4 @@
-# peerfix: Solver Design
+# flowfix: Solver Design
 
 ## Pipeline
 1. Detect: copy the manifest to a temp folder, run Arborist buildIdealTree().

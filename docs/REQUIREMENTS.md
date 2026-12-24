@@ -1,7 +1,7 @@
-# peerfix: Requirements (MVP / v1.0)
+# flowfix: Requirements (MVP / v1.0)
 
 ## In scope
-- npm only. One command: `peerfix fix` (plus `--json`, `--apply`, `--offline`).
+- npm only. One command: `flowfix fix` (plus `--json`, `--apply`, `--offline`).
 - Detect an ERESOLVE failure without installing anything.
 - Find the smallest verified set of changes that makes the install pass.
 - Print the exact command or overrides block, with a plain-language explanation.

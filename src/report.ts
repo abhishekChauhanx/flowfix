@@ -68,7 +68,7 @@ export function unsolvedAdvice(conflict: Conflict): string[] {
   if (!needer || !needed) return [];
   const have = current ? `${current.name} ${current.version}` : needed.name;
   return [
-    "peerfix did not find a safe combination within its search limits (up to 3 package changes and 40 install checks).",
+    "flowfix did not find a safe combination within its search limits (up to 3 package changes and 40 install checks).",
     `Next steps: ask the maintainers of ${needer.name} to support ${have}, or look for a replacement for ${needer.name}.`,
   ];
 }

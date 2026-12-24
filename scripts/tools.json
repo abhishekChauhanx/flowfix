@@ -35,8 +35,8 @@
     "install": true,
     "cmd": "npx --yes check-peer-dependencies --npm --install"
   },
-  "peerfix": {
+  "flowfix": {
     "install": false,
-    "cmd": "node \"$PEERFIX_CLI\" fix --apply"
+    "cmd": "node \"$FLOWFIX_CLI\" fix --apply"
   }
 }
