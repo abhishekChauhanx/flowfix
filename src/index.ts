@@ -6,3 +6,4 @@ export * from "./registry.js";
 export * from "./candidates.js";
 export * from "./solve.js";
 export * from "./report.js";
+export * from "./guard.js";

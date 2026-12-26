@@ -29,3 +29,10 @@ Verified fix on at least 13 of the 15 fixable cases in cases/, usually with 1 ch
 ## Unexpected errors
 Exit code 3 also covers unexpected internal errors, including errors thrown inside dependencies.
 FlowFix prints one short line to stderr; `FLOWFIX_DEBUG=1` adds the stack trace.
+
+## Projects FlowFix refuses
+By default FlowFix exits with code 2, without analysing, when package.json has a dependency that
+does not come from the npm registry (git, URL, local file or folder) in dependencies,
+devDependencies, optionalDependencies, peerDependencies or overrides. `--allow-non-registry`
+lifts this, except for specs npm cannot read (such as `workspace:*` or `link:`), which are always
+refused. Projects with `workspaces` are analysed with a warning: only the root is checked.

@@ -31,7 +31,10 @@ archive, and npm ignores `overrides` for people who install FlowFix anyway. Deta
 reproduction steps are in `docs/AUDIT.md`.
 
 ## Using FlowFix safely
-- Run it on projects you trust. FlowFix 0.0.1 does not yet refuse projects that have git, URL or
-  file dependencies. Analysing one makes npm's libraries unpack an archive with the flagged `tar`.
+- By default FlowFix refuses projects that have git, URL or file dependencies (it checks
+  dependencies, devDependencies, optionalDependencies, peerDependencies and overrides), because
+  analysing one makes npm's libraries unpack an archive with the flagged `tar`. The
+  `--allow-non-registry` flag lifts this. Dependencies of your dependencies are not checked.
+- Run FlowFix only on projects you trust.
 - For code you do not trust, run FlowFix inside a throwaway container or virtual machine.
 - Dependencies are watched by Dependabot, and we update when upstream releases a fix.

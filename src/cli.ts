@@ -12,6 +12,7 @@ import {
   deprecatedNotes,
   riskyReasons,
   unsolvedAdvice,
+  refusalLines,
 } from "./index.js";
 import { writeSync } from "node:fs";
 import type { EventEmitter } from "node:events";
@@ -29,13 +30,22 @@ async function main(): Promise<number> {
     return 0;
   }
   if (args[0] !== "fix") {
-    console.log(`flowfix ${VERSION}\n\nUsage: flowfix fix [--path DIR] [--before YYYY-MM-DD] [--apply]`);
+    console.log(`flowfix ${VERSION}\n\nUsage: flowfix fix [--path DIR] [--before YYYY-MM-DD] [--apply] [--allow-non-registry]`);
     return args.length === 0 ? 0 : 2;
   }
 
   const dir = option(args, "--path") ?? process.cwd();
   const before = option(args, "--before") ?? (process.env.FLOWFIX_BEFORE || undefined);
-  const result = await solveProject(dir, before ? { before: new Date(before) } : {});
+  const allowNonRegistry = args.includes("--allow-non-registry");
+  const result = await solveProject(dir, {
+    ...(before ? { before: new Date(before) } : {}),
+    allowNonRegistry,
+  });
+  for (const w of result.warnings ?? []) console.log(`Note: ${w}`);
+  if (result.status === "refused") {
+    for (const line of refusalLines(result.findings)) console.error(line);
+    return 2;
+  }
 
   if (result.status === "no-conflict") {
     console.log("No conflict found. Nothing to fix.");
