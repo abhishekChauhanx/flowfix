@@ -25,3 +25,7 @@
 
 ## Success target for v1.0
 Verified fix on at least 13 of the 15 fixable cases in cases/, usually with 1 change.
+
+## Unexpected errors
+Exit code 3 also covers unexpected internal errors, including errors thrown inside dependencies.
+FlowFix prints one short line to stderr; `FLOWFIX_DEBUG=1` adds the stack trace.

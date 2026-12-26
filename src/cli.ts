@@ -13,6 +13,9 @@ import {
   riskyReasons,
   unsolvedAdvice,
 } from "./index.js";
+import { writeSync } from "node:fs";
+import type { EventEmitter } from "node:events";
+import { installCrashHandlers } from "./crash.js";
 
 function option(args: string[], name: string): string | undefined {
   const i = args.indexOf(name);
@@ -98,4 +101,21 @@ async function main(): Promise<number> {
   return 0;
 }
 
-main().then((code) => process.exit(code));
+const handleCrash = installCrashHandlers({
+  on: (event, handler) => {
+    (process as unknown as EventEmitter).on(event, handler);
+  },
+  exit: (code) => {
+    process.exit(code);
+  },
+  write: (text) => {
+    try {
+      writeSync(2, text);
+    } catch {
+      // stderr is closed: nothing more we can do
+    }
+  },
+  debug: Boolean(process.env.FLOWFIX_DEBUG),
+});
+
+main().then((code) => process.exit(code), handleCrash);
