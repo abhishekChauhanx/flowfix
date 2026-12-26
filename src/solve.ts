@@ -6,6 +6,7 @@ import { declaredSpec, candidatesFor, type VersionSource } from "./candidates.js
 import { detectManifest } from "./detect.js";
 import { getVersions } from "./registry.js";
 import { scoreFix } from "./score.js";
+import { checkManifest, mustRefuse, type Finding } from "./guard.js";
 
 export type Solution = { changes: Change[]; score: number };
 
@@ -16,6 +17,7 @@ export type SolveResult =
   | { status: "error"; message: string };
 
 export type SolveOptions = {
+  allowNonRegistry?: boolean; // analyse projects that have git, URL or file dependencies
   before?: Date;
   maxDepth?: number;       // most packages one fix may change
   maxDetections?: number;  // most dry-run checks to spend
@@ -101,7 +103,7 @@ async function exists(path: string): Promise<boolean> {
 }
 
 // The real thing: read the project, use npm's resolver and the real registry.
-export async function solveProject(projectDir: string, opts: SolveOptions = {}): Promise<SolveResult> {
+async function solveProjectUnguarded(projectDir: string, opts: SolveOptions = {}): Promise<SolveResult> {
   let manifest: Manifest;
   try {
     manifest = JSON.parse(await readFile(join(projectDir, "package.json"), "utf8"));
@@ -118,4 +120,21 @@ export async function solveProject(projectDir: string, opts: SolveOptions = {}):
     },
     opts,
   );
+}
+
+export type RefusedResult = { status: "refused"; findings: Finding[] };
+export type ProjectResult = (SolveResult | RefusedResult) & { warnings?: string[] };
+
+// The public entry point: refuse risky projects first, then solve.
+export async function solveProject(projectDir: string, opts: SolveOptions = {}): Promise<ProjectResult> {
+  let manifest: Manifest;
+  try {
+    manifest = JSON.parse(await readFile(join(projectDir, "package.json"), "utf8"));
+  } catch {
+    return { status: "error", message: `Cannot read package.json in ${projectDir}` };
+  }
+  const { findings, warnings } = checkManifest(manifest);
+  const blocking = mustRefuse(findings, Boolean(opts.allowNonRegistry));
+  if (blocking.length) return { status: "refused", findings: blocking, warnings };
+  return { ...(await solveProjectUnguarded(projectDir, opts)), warnings };
 }

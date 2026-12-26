@@ -36,3 +36,13 @@ It only changes the peers themselves and often downgrades the user's package
   npm pulled in on its own (case 001).
 - Alternatives that lower a user-chosen package by 2 or more major versions are hidden from the
   list and counted instead.
+
+## Guard against non-registry dependencies (added after the 2026-12-24 audit)
+- Classification uses npm-package-arg (the library npm itself uses): git, remote, file and
+  directory are non-registry; version, range, tag and alias are registry; a spec that makes it
+  throw is "unsupported".
+- Reason: for these sources npm's libraries clone or unpack archives, which is the only place the
+  flagged `tar` runs (docs/AUDIT.md).
+- Limits: dependencies of dependencies are not inspected, and relative `file:` paths cannot work in
+  FlowFix's temporary copy anyway.
+- Text from the project is cleaned of control characters and truncated before it is printed.
