@@ -52,3 +52,25 @@ with test/archive-path.test.ts as the acceptance check for any pacote or tar cha
 
     NODE_OPTIONS="--require $PWD/scripts/trace-modules.cjs" node dist/cli.js fix --path <project>
 
+
+## Fetch-source restrictions (2026-12-26)
+Arborist accepts `allowGit`, `allowRemote`, `allowFile`, `allowDirectory` (`none`, `root` or `all`)
+and pacote enforces them (`pacote/lib/fetcher.js`, errors `EALLOWGIT` and so on).
+
+| Project | all | none | root |
+|---|---|---|---|
+| git dependency in the project's own package.json | ok | blocked | ok |
+| local tarball in the project's own package.json | ok | ok | ok |
+| tarball whose package depends on a git repository | ok | blocked | blocked (non-root) |
+| tarball whose package depends on a URL | ok | not run | blocked (non-root) |
+| case 002 (has a lockfile) | ERESOLVE | ERESOLVE | not run |
+| clean registry project with a lockfile | ok | ok | ok |
+| case 006 (registry only) | not run | ERESOLVE | not run |
+
+Decision: FlowFix passes `none` by default and `root` with `--allow-non-registry`.
+Tests: `test/restrict-sources.test.ts` (offline, local tarballs, a local git repository and a
+localhost web server).
+Git `prepare` experiment: resolving a git dependency, with or without FlowFix, did not run its
+`prepare` script; a full `npm install` did (so the marker works). One local-repository test only.
+Note: the npm CLI's own defaults (`allow-git=none`, `allow-remote=none`) do not apply to FlowFix,
+because it uses npm's libraries directly; FlowFix sets the options itself.

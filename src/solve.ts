@@ -14,6 +14,7 @@ export type SolveResult =
   | { status: "no-conflict" }
   | { status: "solved"; conflict: Conflict; solutions: Solution[]; detections: number; manifest: Manifest }
   | { status: "unsolved"; conflict: Conflict; detections: number; manifest: Manifest; errors: string[] }
+  | { status: "blocked"; code: string; package?: string; message: string }
   | { status: "error"; message: string };
 
 export type SolveOptions = {
@@ -56,12 +57,15 @@ export async function solveManifest(
   const first = await deps.detect(manifest);
   if (first.status === "ok") return { status: "no-conflict" };
   if (first.status === "error") return { status: "error", message: first.message };
+  if (first.status === "blocked") {
+    return { status: "blocked", code: first.code, package: first.package, message: first.message };
+  }
 
   const pending: { changes: Change[]; score: number }[] = [];
   const seen = new Set<string>();
   const solutions: Solution[] = [];
-  let detections = 1;
   const errors = new Set<string>();
+  let detections = 1;
 
   const expand = async (parent: Change[], parentManifest: Manifest, conflict: Conflict) => {
     if (parent.length >= maxDepth) return;
@@ -85,6 +89,7 @@ export async function solveManifest(
     const result = await deps.detect(changed);
     if (result.status === "ok") solutions.push({ changes: next.changes, score: next.score });
     else if (result.status === "conflict") await expand(next.changes, changed, result.conflict);
+    else if (result.status === "blocked") errors.add("it needs a dependency from outside the npm registry");
     else if (result.status === "error") errors.add(result.message.split("\n")[0]);
   }
 
@@ -102,7 +107,7 @@ async function exists(path: string): Promise<boolean> {
   }
 }
 
-// The real thing: read the project, use npm's resolver and the real registry.
+// Reads the project, then uses npm's resolver and the real registry.
 async function solveProjectUnguarded(projectDir: string, opts: SolveOptions = {}): Promise<SolveResult> {
   let manifest: Manifest;
   try {
@@ -115,7 +120,12 @@ async function solveProjectUnguarded(projectDir: string, opts: SolveOptions = {}
   return solveManifest(
     manifest,
     {
-      detect: (m) => detectManifest(m, { before: opts.before, lockfile }),
+      detect: (m) =>
+        detectManifest(m, {
+          before: opts.before,
+          lockfile,
+          sources: opts.allowNonRegistry ? "root" : "none",
+        }),
       versions: (name) => getVersions(name, { before: opts.before, includeDeprecated: true }),
     },
     opts,

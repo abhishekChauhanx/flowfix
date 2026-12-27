@@ -46,3 +46,10 @@ It only changes the peers themselves and often downgrades the user's package
 - Limits: dependencies of dependencies are not inspected, and relative `file:` paths cannot work in
   FlowFix's temporary copy anyway.
 - Text from the project is cleaned of control characters and truncated before it is printed.
+
+## Restricting what npm may fetch (added 2026-12-26)
+- detectManifest passes allowGit, allowRemote, allowFile and allowDirectory to Arborist:
+  `none` by default, `root` with --allow-non-registry.
+- A fetch that is not allowed raises EALLOW* inside pacote. It becomes the detect status
+  "blocked". On the first check it ends the run (exit 2); on a candidate fix it only skips that
+  candidate and says why.

@@ -13,6 +13,7 @@ import {
   riskyReasons,
   unsolvedAdvice,
   refusalLines,
+  blockedLines,
 } from "./index.js";
 import { writeSync } from "node:fs";
 import type { EventEmitter } from "node:events";
@@ -44,6 +45,10 @@ async function main(): Promise<number> {
   for (const w of result.warnings ?? []) console.log(`Note: ${w}`);
   if (result.status === "refused") {
     for (const line of refusalLines(result.findings)) console.error(line);
+    return 2;
+  }
+  if (result.status === "blocked") {
+    for (const line of blockedLines(result)) console.error(line);
     return 2;
   }
 

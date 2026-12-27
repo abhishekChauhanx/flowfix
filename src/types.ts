@@ -26,6 +26,7 @@ export type Conflict = {
 export type DetectResult =
   | { status: "ok" }
   | { status: "conflict"; conflict: Conflict }
+  | { status: "blocked"; code: string; package?: string; message: string }
   | { status: "error"; message: string };
 
 // The parsed contents of a package.json.
