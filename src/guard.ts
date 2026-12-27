@@ -121,3 +121,20 @@ export function isRelativePath(f: Finding): boolean {
   const path = f.spec.replace(/^file:/, "");
   return !(isAbsolute(path) || path.startsWith("~"));
 }
+
+const BLOCKED_LABEL: Record<string, string> = {
+  EALLOWGIT: "a git repository",
+  EALLOWREMOTE: "a download URL",
+  EALLOWFILE: "a local archive file",
+  EALLOWDIRECTORY: "a local folder",
+};
+
+// What to say when npm's resolver wanted a source outside the registry that FlowFix did not allow.
+export function blockedLines(b: { code: string; package?: string }): string[] {
+  const what = BLOCKED_LABEL[b.code] ?? "a source outside the npm registry";
+  return [
+    `FlowFix stopped: npm tried to fetch ${what}, which is not from the npm registry${b.package ? ` (${safeText(b.package)})` : ""}.`,
+    "This source is required by a dependency of one of your dependencies. FlowFix only allows such sources when they are written in your own package.json and you pass --allow-non-registry, because this is where npm's libraries unpack archives (see SECURITY.md).",
+    "Update or replace the package that pulls it in, or run FlowFix in an isolated environment.",
+  ];
+}

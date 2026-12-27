@@ -36,3 +36,8 @@ does not come from the npm registry (git, URL, local file or folder) in dependen
 devDependencies, optionalDependencies, peerDependencies or overrides. `--allow-non-registry`
 lifts this, except for specs npm cannot read (such as `workspace:*` or `link:`), which are always
 refused. Projects with `workspaces` are analysed with a warning: only the root is checked.
+
+## Blocked sources
+Exit code 2 also covers a blocked fetch: npm's resolver wanted a git, URL, file or folder source
+that FlowFix did not allow (for example one hidden inside a dependency). FlowFix prints which
+package asked for it.

@@ -201,3 +201,32 @@ describe("deprecated-only fixes", () => {
     ]);
   });
 });
+
+describe("blocked sources", () => {
+  it("returns blocked when the very first check is blocked", async () => {
+    const world = fakeWorld({});
+    world.detect = async () => ({ status: "blocked", code: "EALLOWGIT", package: "git-dep@x", message: "m" });
+    expect(await solveManifest({}, world)).toEqual({
+      status: "blocked",
+      code: "EALLOWGIT",
+      package: "git-dep@x",
+      message: "m",
+    });
+  });
+
+  it("skips an option that needs a blocked source and says so", async () => {
+    let calls = 0;
+    const base = fakeWorld({
+      react: [info("19.0.0"), info("16.14.0")],
+      adapter: [info("1.0.0", { react: "^16" })],
+    });
+    const deps: SolveDeps = {
+      versions: base.versions,
+      detect: async (m) =>
+        calls++ === 0 ? base.detect(m) : { status: "blocked", code: "EALLOWREMOTE", message: "x" },
+    };
+    const r = await solveManifest({ dependencies: { react: "19.0.0", adapter: "1.0.0" } }, deps);
+    expect(r.status).toBe("unsolved");
+    if (r.status === "unsolved") expect(r.errors[0]).toContain("outside the npm registry");
+  });
+});

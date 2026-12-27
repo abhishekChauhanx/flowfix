@@ -146,3 +146,25 @@ describe("relative path hint", () => {
     expect(refusalLines([f("/abs/x", "directory")]).join("\n")).not.toContain("temporary copy");
   });
 });
+
+import { blockedLines } from "../src/guard.js";
+
+describe("blockedLines", () => {
+  it("names the kind of source and the package", () => {
+    const text = blockedLines({ code: "EALLOWGIT", package: "git-dep@git+file:///x" }).join("\n");
+    expect(text).toContain("a git repository");
+    expect(text).toContain("git-dep@git+file:///x");
+    expect(text).toContain("--allow-non-registry");
+  });
+
+  it("copes with an unknown code and no package", () => {
+    const text = blockedLines({ code: "EALLOWSOMETHING" }).join("\n");
+    expect(text).toContain("a source outside the npm registry");
+    expect(text).not.toContain("undefined");
+  });
+
+  it("cleans control characters from the package text", () => {
+    const text = blockedLines({ code: "EALLOWREMOTE", package: "evil\u001b[2J" }).join("\n");
+    expect(text).not.toContain("\u001b");
+  });
+});

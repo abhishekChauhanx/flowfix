@@ -24,7 +24,7 @@ describe("archive dependencies", () => {
       name: "archive-test",
       version: "1.0.0",
       dependencies: { "tiny-local": `file:${join(dir, "tiny-local-1.0.0.tgz")}` },
-    });
+    }, { sources: "root" });
     expect(result).toEqual({ status: "ok" });
   });
 });

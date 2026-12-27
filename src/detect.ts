@@ -4,9 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Conflict, DetectResult, Manifest, PackageRef } from "./types.js";
 
+// Which sources outside the npm registry (git, URL, file, folder) npm's resolver may fetch:
+// none = nothing, root = only what the project's own package.json names, all = everything.
+export type Sources = "none" | "root" | "all";
+
 export type DetectOptions = {
   before?: Date;     // resolve as the registry looked on this date (repeatable tests)
   lockfile?: string; // path to a package-lock.json to copy into the sandbox
+  sources?: Sources; // default: none
 };
 
 async function exists(path: string): Promise<boolean> {
@@ -55,6 +60,7 @@ export async function detectManifest(
   manifest: Manifest,
   opts: DetectOptions = {},
 ): Promise<DetectResult> {
+  const sources = opts.sources ?? "none";
   const sandbox = await mkdtemp(join(tmpdir(), "flowfix-"));
   try {
     await writeFile(join(sandbox, "package.json"), JSON.stringify(manifest, null, 2));
@@ -65,12 +71,25 @@ export async function detectManifest(
       ignoreScripts: true,
       audit: false,
       fund: false,
+      allowGit: sources,
+      allowRemote: sources,
+      allowFile: sources,
+      allowDirectory: sources,
       ...(opts.before ? { before: opts.before } : {}),
     });
     await arb.buildIdealTree();
     return { status: "ok" };
   } catch (err: any) {
     if (err?.code === "ERESOLVE") return { status: "conflict", conflict: toConflict(err) };
+    const code = String(err?.code ?? "");
+    if (code.startsWith("EALLOW")) {
+      return {
+        status: "blocked",
+        code,
+        package: err?.package ? String(err.package) : undefined,
+        message: String(err?.message ?? err),
+      };
+    }
     return { status: "error", message: String(err?.message ?? err) };
   } finally {
     await rm(sandbox, { recursive: true, force: true });
