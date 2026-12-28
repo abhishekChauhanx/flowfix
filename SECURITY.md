@@ -44,3 +44,8 @@ reproduction steps are in `docs/AUDIT.md`.
   sources named in your own `package.json`.
 - For code you do not trust, run FlowFix inside a throwaway container or virtual machine.
 - Dependencies are watched by Dependabot, and we update when upstream releases a fix.
+
+## Code scanning and dependency review
+Pull requests are also checked by CodeQL (the TypeScript source and the workflow files) and by
+GitHub's dependency review, which fails a pull request that adds a dependency with a known
+vulnerability of moderate severity or higher. Secret scanning and push protection are switched on.
