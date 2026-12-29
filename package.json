@@ -7,9 +7,16 @@
     "test": "vitest run",
     "build": "tsup src/cli.ts src/index.ts --format esm --target node22 --clean",
     "typecheck": "tsc --noEmit",
-    "test:net": "FLOWFIX_NET=1 vitest run .net.test.ts"
+    "test:net": "FLOWFIX_NET=1 vitest run .net.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
-  "keywords": [],
+  "keywords": [
+    "npm",
+    "peer-dependencies",
+    "eresolve",
+    "dependency-resolution",
+    "cli"
+  ],
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -31,5 +38,17 @@
     "tsup": "^9.0.0",
     "typescript": "~7.1",
     "vitest": "^5.1.2"
-  }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhishekChauhanx/flowfix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abhishekChauhanx/flowfix/issues"
+  },
+  "homepage": "https://github.com/abhishekChauhanx/flowfix#readme",
+  "author": "Abhishek Chauhan"
 }
