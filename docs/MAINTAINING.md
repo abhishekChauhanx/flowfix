@@ -44,3 +44,10 @@
 
 - The alerts that matter are those on the root `package-lock.json`. Review each against
   docs/AUDIT.md, and dismiss only with a written reason.
+
+## Branch protection
+`master` is protected by a ruleset: no force-push, no deletion, and changes only through a pull
+request whose checks pass: test (22), test (24), dependency vulnerabilities, dependency review,
+analyze (javascript-typescript) and analyze (actions). Merge with `gh pr merge --merge` after the
+checks are green. To lift the rule in an emergency:
+`gh api repos/OWNER/REPO/rulesets` (find the id), then `gh api -X DELETE repos/OWNER/REPO/rulesets/ID`.
