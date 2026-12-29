@@ -21,6 +21,7 @@
   "private": true,
   "dependencies": {
     "@npmcli/arborist": "^10.0.5",
+    "minimist": "^1.2.5",
     "npm-package-arg": "^14.0.0",
     "pacote": "^22.0.2",
     "semver": "^7.8.6"
