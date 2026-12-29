@@ -28,3 +28,19 @@
   `analyze (actions)`.
 - If CodeQL reports something: read the alert, fix it in code, or dismiss it in the Security tab
   with a written reason. Do not dismiss without a reason.
+
+## Vulnerability triage
+- The `Security` workflow fails on a critical advisory in production dependencies and on invalid
+  registry signatures. High and moderate advisories arrive as Dependabot alerts.
+- Test fixtures under `cases/` keep old, sometimes vulnerable, versions on purpose and are never
+  installed. Do not merge Dependabot pull requests that touch `cases/`: they would change the
+  benchmark. Close them and dismiss their alerts as "not used", with a comment:
+
+      gh api "repos/OWNER/REPO/dependabot/alerts?state=open&per_page=100" --paginate \
+        --jq '.[] | select(.dependency.manifest_path | startswith("cases/")) | .number' | while read -r n; do
+        gh api -X PATCH "repos/OWNER/REPO/dependabot/alerts/$n" -f state=dismissed \
+          -f dismissed_reason=not_used -f dismissed_comment="Test fixture under cases/." --silent
+      done
+
+- The alerts that matter are those on the root `package-lock.json`. Review each against
+  docs/AUDIT.md, and dismiss only with a written reason.
