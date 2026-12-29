@@ -49,3 +49,9 @@ reproduction steps are in `docs/AUDIT.md`.
 Pull requests are also checked by CodeQL (the TypeScript source and the workflow files) and by
 GitHub's dependency review, which fails a pull request that adds a dependency with a known
 vulnerability of moderate severity or higher. Secret scanning and push protection are switched on.
+
+## Dependency audit in CI
+A workflow runs `npm audit` on production dependencies and fails on critical advisories, and runs
+`npm audit signatures` to verify registry signatures. It runs on pull requests, on pushes to master
+and weekly. High and moderate advisories are tracked through Dependabot alerts and documented in
+`docs/AUDIT.md`.
