@@ -51,3 +51,8 @@ request whose checks pass: test (22), test (24), dependency vulnerabilities, dep
 analyze (javascript-typescript) and analyze (actions). Merge with `gh pr merge --merge` after the
 checks are green. To lift the rule in an emergency:
 `gh api repos/OWNER/REPO/rulesets` (find the id), then `gh api -X DELETE repos/OWNER/REPO/rulesets/ID`.
+
+## The scripts folder
+`scripts/` has no manifest of its own: the helper scripts use Node's built-in modules or the
+repository's root dependencies. Do not add a `package.json` there; it creates a second set of
+dependency alerts.
