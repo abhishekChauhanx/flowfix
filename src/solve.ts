@@ -13,7 +13,7 @@ export type Solution = { changes: Change[]; score: number };
 export type SolveResult =
   | { status: "no-conflict" }
   | { status: "solved"; conflict: Conflict; solutions: Solution[]; detections: number; manifest: Manifest }
-  | { status: "unsolved"; conflict: Conflict; detections: number; manifest: Manifest; errors: string[] }
+  | { status: "unsolved"; conflict: Conflict; detections: number; manifest: Manifest; errors: string[]; timedOut: boolean }
   | { status: "blocked"; code: string; package?: string; message: string }
   | { status: "error"; message: string };
 
@@ -22,6 +22,9 @@ export type SolveOptions = {
   before?: Date;
   maxDepth?: number;       // most packages one fix may change
   maxDetections?: number;  // most dry-run checks to spend
+  maxExtraChecks?: number; // checks to spend on alternatives after the first verified fix
+  timeLimitMs?: number;    // stop searching after this long
+  now?: () => number;      // clock, replaceable in tests
   maxSolutions?: number;   // stop after this many verified fixes
 };
 
@@ -53,6 +56,12 @@ export async function solveManifest(
   const maxDepth = opts.maxDepth ?? 3;
   const maxDetections = opts.maxDetections ?? 40;
   const maxSolutions = opts.maxSolutions ?? 3;
+  const maxExtraChecks = opts.maxExtraChecks ?? 3;
+  const timeLimitMs = opts.timeLimitMs ?? 120_000;
+  const now = opts.now ?? Date.now;
+  const started = now();
+  let firstFoundAt = 0;
+  let timedOut = false;
 
   const first = await deps.detect(manifest);
   if (first.status === "ok") return { status: "no-conflict" };
@@ -82,12 +91,21 @@ export async function solveManifest(
   await expand([], manifest, first.conflict);
 
   while (pending.length && solutions.length < maxSolutions && detections < maxDetections) {
+    // Good enough: the best fix is already found, so only a few more checks go to alternatives.
+    if (solutions.length > 0 && detections - firstFoundAt >= maxExtraChecks) break;
+    if (now() - started > timeLimitMs) {
+      timedOut = true;
+      break;
+    }
     pending.sort((a, b) => a.score - b.score); // stable: ties keep insertion order
     const next = pending.shift()!;
     const changed = applyChanges(manifest, next.changes);
     detections++;
     const result = await deps.detect(changed);
-    if (result.status === "ok") solutions.push({ changes: next.changes, score: next.score });
+    if (result.status === "ok") {
+      if (solutions.length === 0) firstFoundAt = detections;
+      solutions.push({ changes: next.changes, score: next.score });
+    }
     else if (result.status === "conflict") await expand(next.changes, changed, result.conflict);
     else if (result.status === "blocked") errors.add("it needs a dependency from outside the npm registry");
     else if (result.status === "error") errors.add(result.message.split("\n")[0]);
@@ -95,7 +113,7 @@ export async function solveManifest(
 
   return solutions.length
     ? { status: "solved", conflict: first.conflict, solutions, detections, manifest }
-    : { status: "unsolved", conflict: first.conflict, detections, manifest, errors: [...errors].slice(0, 3) };
+    : { status: "unsolved", conflict: first.conflict, detections, manifest, errors: [...errors].slice(0, 3), timedOut };
 }
 
 async function exists(path: string): Promise<boolean> {

@@ -66,6 +66,7 @@ async function main(): Promise<number> {
 
   if (result.status === "unsolved") {
     console.log(`No verified fix found (${result.detections} combinations checked).`);
+    if (result.timedOut) console.log("The search stopped at its time limit, so a fix may exist that was not tried.");
     for (const e of result.errors) console.log("Note: npm could not finish checking one option: " + e);
     for (const line of unsolvedAdvice(result.conflict)) console.log(line);
     return 1;
