@@ -230,3 +230,75 @@ describe("blocked sources", () => {
     if (r.status === "unsolved") expect(r.errors[0]).toContain("outside the npm registry");
   });
 });
+
+describe("search limits", () => {
+  // Five newer adapter versions all fix the conflict, so there are plenty of alternatives to explore.
+  const registry: Record<string, VersionInfo[]> = {
+    target: [info("2.0.0")],
+    adapter: [
+      ...["6.0.0", "5.0.0", "4.0.0", "3.0.0", "2.0.0"].map((v) => info(v, { target: "^2" })),
+      info("1.0.0", { target: "^1" }),
+    ],
+  };
+  const manifest = { dependencies: { target: "2.0.0", adapter: "1.0.0" } };
+
+  const counted = () => {
+    const world = fakeWorld(registry);
+    const calls = { n: 0 };
+    const detect = world.detect;
+    world.detect = async (m) => {
+      calls.n++;
+      return detect(m);
+    };
+    return { world, calls };
+  };
+
+  it("stops looking for alternatives a few checks after the first verified fix", async () => {
+    const { world, calls } = counted();
+    const r = await solveManifest(manifest, world, { maxSolutions: 10, maxExtraChecks: 1 });
+    expect(r.status).toBe("solved");
+    if (r.status === "solved") expect(r.solutions).toHaveLength(2);
+    expect(calls.n).toBe(3); // the first check, the first fix, one alternative
+  });
+
+  it("can stop right after the first fix", async () => {
+    const { world, calls } = counted();
+    const r = await solveManifest(manifest, world, { maxSolutions: 10, maxExtraChecks: 0 });
+    expect(r.status).toBe("solved");
+    if (r.status === "solved") expect(r.solutions).toHaveLength(1);
+    expect(calls.n).toBe(2);
+  });
+
+  it("still offers several fixes by default (the first plus three more checks)", async () => {
+    const { world } = counted();
+    const r = await solveManifest(manifest, world, { maxSolutions: 10 });
+    expect(r.status).toBe("solved");
+    if (r.status === "solved") expect(r.solutions).toHaveLength(4);
+  });
+
+  it("stops at the time limit and says so", async () => {
+    let clock = 0;
+    const world: SolveDeps = {
+      versions: async (name) => registry[name] ?? [],
+      detect: async () => {
+        clock += 60;
+        return {
+          status: "conflict",
+          conflict: {
+            code: "ERESOLVE",
+            needer: { name: "adapter", version: "1.0.0" },
+            needed: { name: "target", spec: "^1", type: "peer" },
+            current: { name: "target", version: "2.0.0" },
+            fields: [],
+          },
+        };
+      },
+    };
+    const r = await solveManifest(manifest, world, { timeLimitMs: 100, now: () => clock });
+    expect(r.status).toBe("unsolved");
+    if (r.status === "unsolved") {
+      expect(r.timedOut).toBe(true);
+      expect(r.detections).toBe(2);
+    }
+  });
+});

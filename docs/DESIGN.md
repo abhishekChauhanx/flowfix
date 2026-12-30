@@ -53,3 +53,10 @@ It only changes the peers themselves and often downgrades the user's package
 - A fetch that is not allowed raises EALLOW* inside pacote. It becomes the detect status
   "blocked". On the first check it ends the run (exit 2); on a candidate fix it only skips that
   candidate and says why.
+
+## Search limits
+- After the first verified fix, at most 3 more checks are spent on alternatives (`maxExtraChecks`).
+  Before, the search kept going until it had 3 fixes or had used 40 checks, which on large projects
+  (case 004) meant dozens of full dependency resolutions looking for alternatives that did not exist.
+- The whole search stops after 2 minutes (`timeLimitMs`). If no fix was found by then, the result
+  says the time limit was reached, and the command line prints a note.

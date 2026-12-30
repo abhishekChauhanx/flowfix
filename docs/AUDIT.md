@@ -74,3 +74,10 @@ Git `prepare` experiment: resolving a git dependency, with or without FlowFix, d
 `prepare` script; a full `npm install` did (so the marker works). One local-repository test only.
 Note: the npm CLI's own defaults (`allow-git=none`, `allow-remote=none`) do not apply to FlowFix,
 because it uses npm's libraries directly; FlowFix sets the options itself.
+
+## Dependabot's own explanation (security job log, 2026-12-28)
+The latest tar version Dependabot could install was 7.5.24, because pacote 22.0.2 requires
+tar ^7.4.3 and @npmcli/arborist 10.0.5 requires it through pacote. It said tar cannot be updated
+automatically, the earliest fixed version is 8.0.2, and the options are a pacote/arborist release
+that depends on a fixed tar, or an override. The override breaks archive handling (see above), so
+no tar pull request is expected until npm's own libraries move to tar 8.
