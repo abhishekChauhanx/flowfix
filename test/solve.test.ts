@@ -302,3 +302,39 @@ describe("search limits", () => {
     }
   });
 });
+
+describe("risky alternatives", () => {
+  const manifest = { devDependencies: { ts: "5.4.5", tool: "1.0.0" } };
+
+  const run = async (registry: Record<string, VersionInfo[]>) => {
+    const world = fakeWorld(registry);
+    const detect = world.detect;
+    const calls = { n: 0 };
+    world.detect = async (m) => {
+      calls.n++;
+      return detect(m);
+    };
+    const r = await solveManifest(manifest, world, { maxSolutions: 10, maxExtraChecks: 10 });
+    return { r, calls };
+  };
+
+  it("does not spend a check verifying a risky option once a safe fix exists", async () => {
+    const { r, calls } = await run({
+      ts: [info("5.4.5"), info("4.9.5"), info("3.9.10")],
+      tool: [info("1.0.0", { ts: "^3 || ^4" })],
+    });
+    expect(r.status).toBe("solved");
+    if (r.status === "solved") expect(r.solutions.map((s) => s.changes[0].to)).toEqual(["4.9.5"]);
+    expect(calls.n).toBe(2); // the first check and the safe fix; the 5 -> 3 downgrade is skipped
+  });
+
+  it("still verifies a risky option when it is the only way", async () => {
+    const { r, calls } = await run({
+      ts: [info("5.4.5"), info("3.9.10")],
+      tool: [info("1.0.0", { ts: "^3" })],
+    });
+    expect(r.status).toBe("solved");
+    if (r.status === "solved") expect(r.solutions.map((s) => s.changes[0].to)).toEqual(["3.9.10"]);
+    expect(calls.n).toBe(2);
+  });
+});

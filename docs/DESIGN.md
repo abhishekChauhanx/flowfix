@@ -62,3 +62,10 @@ It only changes the peers themselves and often downgrades the user's package
   packages), not from the number of checks.
 - The whole search stops after 2 minutes (`timeLimitMs`). If no fix was found by then, the result
   says the time limit was reached, and the command line prints a note.
+
+## Risky options are not verified once a safe fix exists
+A risky option (it lowers a package you chose by 2 or more major versions) is never recommended
+and is hidden from the output. Once a safe fix has been verified, the solver therefore skips
+verifying risky ones. A risky option is still verified when nothing safer was found.
+Measured on case 004 (2026-12-31): each successful full resolution costs 10 to 20 seconds
+(a failing one about 2 seconds), and the skipped option was one such resolution.

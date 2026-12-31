@@ -21,8 +21,6 @@ A project uses ESLint 9 with an old plugin:
     Other verified options:
       - eslint: 9.17.0 -> ^8.57.1
 
-    (1 more option hidden: they lower packages you chose by 2 or more major versions.)
-
 FlowFix prefers upgrading the other package over lowering one you chose, and it says so when the only option that installs is risky.
 
 ## Status

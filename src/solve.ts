@@ -6,6 +6,7 @@ import { declaredSpec, candidatesFor, type VersionSource } from "./candidates.js
 import { detectManifest } from "./detect.js";
 import { getVersions } from "./registry.js";
 import { scoreFix } from "./score.js";
+import { riskyReasons } from "./report.js";
 import { checkManifest, mustRefuse, type Finding } from "./guard.js";
 
 export type Solution = { changes: Change[]; score: number };
@@ -99,6 +100,9 @@ export async function solveManifest(
     }
     pending.sort((a, b) => a.score - b.score); // stable: ties keep insertion order
     const next = pending.shift()!;
+    // A risky option (it lowers a package you chose by 2 or more major versions) is never
+    // recommended, so once a safe fix exists it is not worth a full resolution to verify one.
+    if (riskyReasons(next.changes).length > 0 && solutions.some((s) => riskyReasons(s.changes).length === 0)) continue;
     const changed = applyChanges(manifest, next.changes);
     detections++;
     const result = await deps.detect(changed);
