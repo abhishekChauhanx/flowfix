@@ -56,7 +56,9 @@ It only changes the peers themselves and often downgrades the user's package
 
 ## Search limits
 - After the first verified fix, at most 3 more checks are spent on alternatives (`maxExtraChecks`).
-  Before, the search kept going until it had 3 fixes or had used 40 checks, which on large projects
-  (case 004) meant dozens of full dependency resolutions looking for alternatives that did not exist.
+  This is a safety limit, not a speed-up: measured on 2026-12-31, the number of checks on cases 004,
+  006, 008, 010 and 014 was the same before and after (3, 4, 3, 4 and 6). Case 004 needs only 3
+  checks, so its run time comes from the cost of each check (a full resolution of about 1,300
+  packages), not from the number of checks.
 - The whole search stops after 2 minutes (`timeLimitMs`). If no fix was found by then, the result
   says the time limit was reached, and the command line prints a note.
