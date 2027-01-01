@@ -1,0 +1,57 @@
+// Pure helpers for the hold-out evaluation (no files, no network).
+
+// 95 percent Wilson score interval for k successes out of n.
+export function wilson(k, n, z = 1.96) {
+  if (n === 0) return [0, 1];
+  const p = k / n;
+  const denom = 1 + (z * z) / n;
+  const centre = p + (z * z) / (2 * n);
+  const margin = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
+  return [Math.max(0, (centre - margin) / denom), Math.min(1, (centre + margin) / denom)];
+}
+
+export function percent(x) {
+  return Math.round(x * 100) + "%";
+}
+
+// What happened when the command line ran, from its exit code and its text.
+export function classify(status, text) {
+  if (status === null) return "timeout";
+  if (status === 0 && text.includes("Best fix")) return "fix";
+  if (status === 0 && text.includes("No conflict found")) return "no-conflict";
+  if (status === 1 && text.includes("No recommended fix")) return "risky-only";
+  if (status === 1 && text.includes("No verified fix found")) return "no-fix";
+  if (status === 2) return "refused";
+  if (status === 3) return "error";
+  return "other";
+}
+
+const SECTIONS = ["dependencies", "devDependencies", "optionalDependencies"];
+
+// The differences between two manifests, as { name, from, to }.
+export function diffManifests(before, after) {
+  const out = [];
+  for (const section of SECTIONS) {
+    const a = before?.[section] ?? {};
+    const b = after?.[section] ?? {};
+    for (const name of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      if (a[name] !== b[name]) out.push({ name, from: a[name] ?? null, to: b[name] ?? null });
+    }
+  }
+  return out;
+}
+
+function major(spec) {
+  const text = String(spec ?? "");
+  const m = /(\d+)\.\d+/.exec(text) ?? /^[^\d]*(\d+)/.exec(text);
+  return m ? Number(m[1]) : NaN;
+}
+
+// True when a package that was already listed ends up on a lower major version.
+export function lowersMajor(c) {
+  return c.from !== null && c.to !== null && major(c.to) < major(c.from);
+}
+
+export function describeChange(c) {
+  return `${c.name}: ${c.from ?? "(new)"} -> ${c.to ?? "(removed)"}${lowersMajor(c) ? " [lowers]" : ""}`;
+}

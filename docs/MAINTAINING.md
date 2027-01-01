@@ -56,3 +56,8 @@ checks are green. To lift the rule in an emergency:
 `scripts/` has no manifest of its own: the helper scripts use Node's built-in modules or the
 repository's root dependencies. Do not add a `package.json` there; it creates a second set of
 dependency alerts.
+
+## Hold-out evaluation
+`holdout/README.md` has the rules. The number in the README must come from a hold-out run made on a
+clean commit (`node scripts/holdout-run.mjs`, results in `holdout/RESULTS.md`), with its confidence
+interval. Running the same script on `cases/` (the development set) checks the tooling itself.
