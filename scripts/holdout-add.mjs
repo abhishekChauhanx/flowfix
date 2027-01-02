@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtem
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { rootDependenciesFromLog, hasRootDependencies } from "./holdout-lib.mjs";
 
 const [slug, manifestPath, date, url, ...fix] = process.argv.slice(2);
 const stop = (m) => {
@@ -21,11 +22,19 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) stop("d
 if (Date.parse(date) > Date.now()) stop("that date is in the future");
 if (!/^https:\/\/\S+$/.test(url)) stop("the source must be an https link");
 if (!existsSync(manifestPath)) stop("no such file: " + manifestPath);
-const text = readFileSync(manifestPath, "utf8");
-try {
-  JSON.parse(text);
-} catch {
-  stop("that file is not valid JSON");
+const raw = readFileSync(manifestPath, "utf8");
+const fromLog = /\.(log|txt)$/i.test(manifestPath);
+let text = raw;
+if (fromLog) {
+  const rebuilt = rootDependenciesFromLog(raw);
+  if (!hasRootDependencies(rebuilt)) stop('no lines ending with "from the root project" were found in that log');
+  text = JSON.stringify(rebuilt, null, 2) + "\n";
+} else {
+  try {
+    JSON.parse(raw);
+  } catch {
+    stop("that file is not valid JSON");
+  }
 }
 
 const ROOT = "holdout";
@@ -73,6 +82,7 @@ writeFileSync(
       knownFix: fix.join(" "),
       addedAt: new Date().toISOString().slice(0, 10),
       npm: npmVersion,
+      origin: fromLog ? "reconstructed from the error log (only the packages npm listed)" : "package.json from the report",
       reproduces,
       reproduceNote: note,
     },

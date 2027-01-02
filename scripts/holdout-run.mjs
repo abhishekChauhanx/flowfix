@@ -42,7 +42,7 @@ const rows = [];
 for (const name of names) {
   const caseDir = join(dir, name);
   const meta = JSON.parse(readFileSync(join(caseDir, "case.json"), "utf8"));
-  const source = meta.source ?? "dev set";
+  const source = (meta.source ?? "dev set") + (String(meta.origin ?? "").startsWith("reconstructed") ? " (reconstructed from the log)" : "");
   if (meta.reproduces === false) {
     console.log(`${name} ... not reproducible with npm itself (${meta.reproduceNote ?? "?"})`);
     rows.push({ name, outcome: "not-reproducible", verified: "-", changes: meta.reproduceNote ?? "", seconds: 0, source });

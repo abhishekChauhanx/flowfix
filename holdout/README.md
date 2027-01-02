@@ -26,3 +26,11 @@ Real bug reports, collected to measure FlowFix on conflicts nobody tuned it for.
     node scripts/holdout-add.mjs <slug> <package.json> <YYYY-MM-DD> <issue-url> [known fix from the thread]
     npm run build
     node scripts/holdout-run.mjs
+
+## Cases taken from an error log
+Many reports paste only the error. Save the pasted log as a `.txt` or `.log` file and pass it
+instead of a package.json: the manifest is rebuilt from the lines that end with
+"from the root project". npm lists only the packages involved in the conflict and shortens long
+lists, and a log contains no lockfile, so such a case may not reproduce. It is then counted as
+"not reproducible", which is expected. The results table marks every rebuilt case. Prefer the
+reporter's own package.json, and rebuild at most half of a round.
