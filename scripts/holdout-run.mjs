@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync, mkdtempSync, copy
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { wilson, percent, classify, diffManifests, describeChange } from "./holdout-lib.mjs";
+import { wilson, percent, classify, diffManifests, describeChange, mdCell } from "./holdout-lib.mjs";
 
 const args = process.argv.slice(2);
 const outIndex = args.indexOf("--out");
@@ -107,7 +107,6 @@ const summary = [
   `Error, timeout or other: ${count("error") + count("timeout") + count("other")}`,
 ];
 
-const cell = (s) => String(s).replace(/\|/g, "\\|");
 const md = [
   `# Results for ${dir}`,
   "",
@@ -124,7 +123,7 @@ const md = [
   "| Case | Outcome | Strict check | Changes | Seconds | Source |",
   "|---|---|---|---|---|---|",
   ...rows.map(
-    (r) => `| ${r.name} | ${r.outcome} | ${r.verified} | ${cell(r.changes)} | ${r.seconds.toFixed(0)} | ${cell(r.source)} |`,
+    (r) => `| ${r.name} | ${r.outcome} | ${r.verified} | ${mdCell(r.changes)} | ${r.seconds.toFixed(0)} | ${mdCell(r.source)} |`,
   ),
   "",
 ].join("\n");

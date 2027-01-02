@@ -69,3 +69,10 @@ and is hidden from the output. Once a safe fix has been verified, the solver the
 verifying risky ones. A risky option is still verified when nothing safer was found.
 Measured on case 004 (2026-12-31): each successful full resolution costs 10 to 20 seconds
 (a failing one about 2 seconds), and the skipped option was one such resolution.
+
+## Measured run times (case 004, the largest development case)
+Create React App, about 1,300 packages, measured at the turn of 2026/2027 on one machine. Runs
+of the whole command: 67 s after a long idle period (npm downloads metadata), then 14.5 s and
+22.6 s. One successful full resolution costs about 10 to 18 s and a failing one about 2 s, so a
+fix on a project this size takes two or three resolutions. The goal "under 30 seconds with a warm
+cache" holds; a cold first run can take about a minute.

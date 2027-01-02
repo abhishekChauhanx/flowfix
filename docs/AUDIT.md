@@ -81,3 +81,12 @@ tar ^7.4.3 and @npmcli/arborist 10.0.5 requires it through pacote. It said tar c
 automatically, the earliest fixed version is 8.0.2, and the options are a pacote/arborist release
 that depends on a fixed tar, or an override. The override breaks archive handling (see above), so
 no tar pull request is expected until npm's own libraries move to tar 8.
+
+## Advisories published after the first audit
+2026-12-31: two more alerts on the same packages, tar (medium, "quadratic splitPrefix() on header
+re-encode") and minimatch (medium, "superlinear compile-time CPU DoS in mergeRows"). The repository
+then showed 26 open alerts on package-lock.json (21 high, 5 moderate). Same parents and same
+constraint: pacote and arborist still pin tar ^7.4.3 and minimatch ^10.0.3, and no release with a
+fixed range exists. These two were not assessed in detail: the trace covers extraction and glob
+matching, not archive creation (tar.c). Re-check when a pacote or arborist release changes its
+tar or minimatch range, and run the archive-path test first.

@@ -55,3 +55,11 @@ export function lowersMajor(c) {
 export function describeChange(c) {
   return `${c.name}: ${c.from ?? "(new)"} -> ${c.to ?? "(removed)"}${lowersMajor(c) ? " [lowers]" : ""}`;
 }
+
+// One value for a markdown table cell: backslashes first, then pipes, and line breaks flattened.
+export function mdCell(s) {
+  return String(s)
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|")
+    .replace(/\r?\n/g, " ");
+}

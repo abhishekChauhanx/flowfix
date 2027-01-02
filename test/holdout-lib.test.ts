@@ -61,3 +61,23 @@ describe("diffManifests and describeChange", () => {
     expect(diffManifests(undefined, {})).toEqual([]);
   });
 });
+
+import { mdCell } from "../scripts/holdout-lib.mjs";
+
+describe("mdCell", () => {
+  it("escapes pipes", () => {
+    expect(mdCell("a|b")).toBe("a\\|b");
+  });
+
+  it("escapes backslashes first, so a backslash before a pipe cannot cancel the escape", () => {
+    expect(mdCell("a\\|b")).toBe("a\\\\\\|b");
+    expect(mdCell("a\\b")).toBe("a\\\\b");
+  });
+
+  it("flattens line breaks and accepts non-strings", () => {
+    expect(mdCell("a\nb")).toBe("a b");
+    expect(mdCell("a\r\nb")).toBe("a b");
+    expect(mdCell(5)).toBe("5");
+    expect(mdCell(null)).toBe("null");
+  });
+});
