@@ -34,3 +34,12 @@ instead of a package.json: the manifest is rebuilt from the lines that end with
 lists, and a log contains no lockfile, so such a case may not reproduce. It is then counted as
 "not reproducible", which is expected. The results table marks every rebuilt case. Prefer the
 reporter's own package.json, and rebuild at most half of a round.
+
+## Collecting a round automatically
+    node scripts/holdout-harvest.mjs --dry-run      # show what would be chosen, add nothing
+    node scripts/holdout-harvest.mjs --limit 15     # add the cases (FlowFix is never run here)
+
+The selection rule is in `scripts/holdout-harvest-lib.mjs` and is written to `holdout/SELECTION.md`
+with every round, so nobody chooses cases by hand. Only dependency sections are copied from a
+report, and projects with git, URL or file dependencies are skipped (FlowFix refuses those anyway).
+Run it on its own branch, commit the cases BEFORE running `holdout-run`, and do not edit them.
