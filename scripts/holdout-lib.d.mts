@@ -6,3 +6,5 @@ export function diffManifests(before: unknown, after: unknown): Change[];
 export function lowersMajor(c: Change): boolean;
 export function describeChange(c: Change): string;
 export function mdCell(s: unknown): string;
+export function rootDependenciesFromLog(text: string): Record<string, unknown>;
+export function hasRootDependencies(manifest: unknown): boolean;

@@ -81,3 +81,56 @@ describe("mdCell", () => {
     expect(mdCell(null)).toBe("null");
   });
 });
+
+import { rootDependenciesFromLog, hasRootDependencies } from "../scripts/holdout-lib.mjs";
+
+describe("rootDependenciesFromLog", () => {
+  it("rebuilds the root dependencies from a plain log", () => {
+    const log = [
+      "npm error code ERESOLVE",
+      "npm error While resolving: my-app2@0.1.0",
+      "npm error Found: react@19.0.0",
+      'npm error   react@"^19.0.0" from the root project',
+      "npm error Could not resolve dependency:",
+      'npm error peer react@"^18.0.0" from @testing-library/react@13.4.0',
+      'npm error   @testing-library/react@"^13.0.0" from the root project',
+    ].join("\n");
+    expect(rootDependenciesFromLog(log)).toEqual({
+      name: "my-app2",
+      version: "1.0.0",
+      dependencies: { react: "^19.0.0", "@testing-library/react": "^13.0.0" },
+    });
+  });
+
+  it("copes with dev and optional lines, numbered verbose lines, colour codes, tree drawing and scoped names", () => {
+    const log = [
+      "35 error While resolving: @acme/app@2.0.0",
+      '35 error   dev @eslint/js@"10.0.1" from the root project',
+      '36 error │ └─ dev eslint@"10.2.0" from the root project',
+      'npm error   \u001b[2moptional fsevents@"^2.3.0"\u001b[22m from the root project',
+    ].join("\n");
+    expect(rootDependenciesFromLog(log)).toEqual({
+      name: "@acme/app",
+      version: "1.0.0",
+      devDependencies: { "@eslint/js": "10.0.1", eslint: "10.2.0" },
+      optionalDependencies: { fsevents: "^2.3.0" },
+    });
+  });
+
+  it("ignores the root's own peers and lines about other packages", () => {
+    const log = [
+      'npm error   peer react@"^18.0.0" from the root project',
+      'npm error   peer react@"^18.0.0" from @testing-library/react@13.4.0',
+      'npm error   left-pad@"^1.0.0" from some-dep@2.0.0',
+    ].join("\n");
+    const manifest = rootDependenciesFromLog(log);
+    expect(manifest).toEqual({ name: "reconstructed", version: "1.0.0" });
+    expect(hasRootDependencies(manifest)).toBe(false);
+  });
+
+  it("tells whether a manifest has any dependency", () => {
+    expect(hasRootDependencies({ devDependencies: { a: "1" } })).toBe(true);
+    expect(hasRootDependencies({})).toBe(false);
+    expect(hasRootDependencies(undefined)).toBe(false);
+  });
+});

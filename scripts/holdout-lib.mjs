@@ -63,3 +63,38 @@ export function mdCell(s) {
     .replace(/\|/g, "\\|")
     .replace(/\r?\n/g, " ");
 }
+
+const LINE_PREFIX = /^\s*(?:npm (?:error|ERR!|warn)|\d+ (?:error|verbose stack|warn))\s?/;
+const BOX = /[│├└─┬┴┐┘┌┤┼]/g;
+const ROOT_LINE = /^(?:(dev|optional|peer|peerOptional)\s+)?((?:@[\w.~-]+\/)?[\w.~-]+)@"([^"]*)"\s+from the root project$/;
+
+// Rebuilds the root project's dependencies from the lines of an ERESOLVE log that end with
+// "from the root project". npm lists only the packages involved in the conflict and shortens
+// long lists, so the result can be incomplete.
+export function rootDependenciesFromLog(text) {
+  const found = { dependencies: {}, devDependencies: {}, optionalDependencies: {} };
+  let name = null;
+  for (const raw of String(text).replace(/\u001b\[[0-9;]*m/g, "").split(/\r?\n/)) {
+    const line = raw.replace(LINE_PREFIX, "").replace(BOX, " ").trim();
+    const resolving = /^While resolving:\s+(\S+)@\S+$/.exec(line);
+    if (resolving && name === null) name = resolving[1];
+    const m = ROOT_LINE.exec(line);
+    if (!m) continue;
+    const [, kind, pkg, spec] = m;
+    if (kind === "peer" || kind === "peerOptional") continue; // the root's own peers are not installed dependencies
+    const section =
+      kind === "dev" ? "devDependencies" : kind === "optional" ? "optionalDependencies" : "dependencies";
+    found[section][pkg] = spec;
+  }
+  const manifest = { name: name ?? "reconstructed", version: "1.0.0" };
+  for (const [section, deps] of Object.entries(found)) {
+    if (Object.keys(deps).length > 0) manifest[section] = deps;
+  }
+  return manifest;
+}
+
+export function hasRootDependencies(manifest) {
+  return ["dependencies", "devDependencies", "optionalDependencies"].some(
+    (s) => Object.keys((manifest && manifest[s]) ?? {}).length > 0,
+  );
+}
